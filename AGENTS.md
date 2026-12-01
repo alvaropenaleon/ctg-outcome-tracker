@@ -1,38 +1,57 @@
-# Closing the Gap Outcome Tracker
+# Engineering guidelines
 
-## Development workflow
+## Workflow
 
-- Inspect the working tree and relevant code before editing. Preserve existing edits. The maintainer reviews the diff and handles staging, commits and pushes.
-- Keep each change small enough to review and run on its own. For work that spans several changes, outline the steps and the checks for each one. Use `PLAN.md` when the maintainer requests a handover between sessions.
-- Keep Javalin runnable until the replacement has been verified. Use commit `285b983` as the reference for the original design and behaviour.
-- Obtain approval before making a destructive change, publishing externally, creating paid resources or making a substantial change to the scope.
-- Use subagents when requested. Give each a specific task and a completion criterion. Assign separate files for edits, keep review assignments read-only and verify findings before acting on them.
-- Write documentation in plain British English. Use direct instructions for setup and testing. Explain what each decision solves and how to verify it.
+- Read the assigned GitHub issue, acceptance criteria, comments and dependencies before starting work. Verify that blocking issues have been resolved.
+- Inspect the working tree, relevant source code and project documentation. Preserve existing changes.
+- Keep changes focused on the assigned issue. Prefer small, independently reviewable changes.
+- Present a concise implementation plan before substantial changes. Obtain maintainer approval before proceeding.
+- Use an isolated issue-specific branch or worktree based on the approved integration branch.
+- Update the GitHub Project status to In Progress when implementation begins and In Review when the pull request is ready.
+- Raise conflicting requirements, unresolved dependencies and material uncertainties before proceeding.
+- Do not merge pull requests, close issues or begin unrelated work without maintainer approval.
 
-## Design and SOLID
+## Design
 
-- The production backend uses Java 21, Spring Boot MVC, Spring JDBC, PostgreSQL and Flyway. Deploy one app that serves React and the API from the same origin. Run the batch importer separately.
-- Put schema changes in Flyway migrations. Once a migration has run on a shared database, put the next change in a new migration.
-- **Single responsibility.** Put HTTP handling in `controller/`, application rules in `service/` and parameterised SQL in `repository/`. Keep data models in `model/` and the JSON contract in `model/dto/`.
-- **Open/closed.** Use the same catalogue and detail flow for all targets. Extend it where a target or data source needs different behaviour.
-- **Liskov substitution.** If two implementations can stand in for each other, they should agree on what they return and how they handle missing data and errors. Run the same contract tests against both.
-- **Interface segregation.** Give callers the operations they need. Use a concrete service for a single implementation. Add an interface when there's a shared contract or a boundary worth isolating.
-- **Dependency inversion.** Use constructor injection. Keep HTTP, database and file handling outside the application rules.
-- Check the code and libraries already in use before adding a dependency or abstraction. Use the simplest solution that meets the requirements and preserves the behaviour callers rely on.
+- Follow the established architecture, conventions and documented technical decisions.
+- Prefer simple, maintainable solutions over unnecessary abstractions or infrastructure.
+- Reuse existing components and dependencies where appropriate.
+- Maintain clear component boundaries, explicit contracts and separation of concerns.
+- Preserve backwards compatibility unless a breaking change has been approved.
 
-## Official data and releases
+## Quality and verification
 
-- Get definitions from the National Agreement and observations and assessments from the Productivity Commission. Keep target IDs as strings, including `9a`, `9b`, `15a`, `15b` and `pr1`–`pr4`.
-- Give each figure a source, reporting period and unit. Record the publication date separately. Keep observations, policy targets, projections and assessments distinct in the data model and on screen. A trajectory row in Target 8 is a projection.
-- The official files are the source records. PostgreSQL stores what the app serves. Record the exact input URLs and checksums, then load and validate each candidate under its own release ID. Publish a validated candidate in one transaction and keep the last release available for recovery.
-- Anyone can read the active catalogue and target details. Use Spring Security for sign-in and check the administrator role on the server before approving a release. Protect session-based writes from CSRF, record who published the release and when, and keep credentials out of Git.
-- Record significant architecture decisions in `docs/adr/`. Include the reason for each decision and a test or measurement that supports it.
+- Reproduce defects before fixing them where practical. Verify the underlying cause rather than treating symptoms.
+- Add or update tests for changed behaviour, regression risks and relevant failure conditions.
+- Run the relevant build, linting, type-checking and testing commands documented in the repository.
+- Verify affected runtime behaviour and user interfaces where applicable.
+- Measure performance before and after optimisation using reproducible workloads.
+- Never fabricate test results, benchmarks, statistical observations or implementation evidence.
+- Report failed, skipped and outstanding checks explicitly.
 
-## Debugging and verification
+## Security and data integrity
 
-- Reproduce a reported bug using the supplied steps. Fix the cause and repeat the steps. If the failure recurs, review the output and revise the approach before retrying.
-- Run `./mvnw verify` from `backend/` after backend changes. Use JUnit and Mockito for application rules. Run Flyway against PostgreSQL in Testcontainers and use it to test the API, queries, authorisation and failed imports.
-- For a runtime change, start the packaged app and check the affected endpoint. Follow the run commands in the [README](README.md) and use a free port when another server is running.
-- Open the affected screen in a browser after UI changes. Check the cases that matter for that screen, such as missing data, opening or refreshing a detail link, or submitting a form twice.
-- Identify the files to review and report the commands run, their results and any outstanding checks. Suggest a commit message.
-- Record corrections that apply to future tasks under the relevant rule.
+- Validate external inputs and preserve data integrity.
+- Keep credentials, secrets, private data and large generated artefacts out of version control. Retain appropriate test fixtures and reproducibility metadata.
+- Respect software licences, dataset permissions and contributor attribution.
+- Obtain approval before destructive operations, material architectural changes, unauthorised external publication, infrastructure provisioning or expenditure.
+
+## Collaboration and delivery
+
+- Use subagents when authorised and beneficial. Assign clear responsibilities and avoid overlapping edits.
+- Verify delegated work before incorporating it.
+- Write documentation in plain British English.
+- Stage relevant changes, create focused commits and push authorised issue branches as part of approved implementation work.
+- Prepare focused pull requests referencing the assigned issue.
+- Report changed files, technical decisions, verification results, limitations and outstanding work.
+- The maintainer retains final approval over integration and production releases.
+
+## Documentation
+
+- Create and maintain documentation incrementally alongside implementation.
+- Maintain `docs/architecture.md` to describe the current system architecture, component boundaries, data flows and operational constraints.
+- Record significant architectural decisions in `docs/adr/` when they are made, including context, alternatives, rationale and consequences.
+- Update relevant documentation within the same pull request as the implementation change.
+- Distinguish implemented functionality from proposed architecture and unverified assumptions.
+- Document actual test results, performance measurements and known limitations.
+- Avoid speculative documentation, redundant planning files and unnecessary administrative overhead.
