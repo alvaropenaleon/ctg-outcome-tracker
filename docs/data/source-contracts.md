@@ -161,7 +161,7 @@ Source-table classifications and target identifiers are initially inferred from 
 
 The absence of a target from the downloadable datasets does not establish that the target is unavailable within the official framework.
 
-## Cross-source constraints
+### Cross-source constraints
 
 - Age-standardised and non-age-standardised measurements must remain distinguishable.
 - Partial jurisdiction aggregates must not be presented as national totals.
@@ -169,7 +169,7 @@ The absence of a target from the downloadable datasets does not establish that t
 - Population dimensions vary between source tables.
 - Measurement units and descriptive fields require source-specific interpretation.
 
-## Reproducibility
+### Reproducibility
 
 The structural inventory is generated using
 `scripts/build_source_inventory.py`.
@@ -177,3 +177,47 @@ The structural inventory is generated using
 Downloaded source datasets remain outside version control. Their versioned URLs and SHA-256 fingerprints are retained in the inventory.
 
 The generated inventory does not establish redistribution permissions or complete semantic mappings.
+
+
+# Official framework reconciliation
+
+Reference: Productivity Commission, Closing the Gap
+Annual Data Compilation Report, July 2026.
+
+Relevant sections:
+- Figure 1.1: National progress assessment.
+- Figure 1.3: Data availability.
+- Attachment 3: Dashboard data collection summary, pp. 138–149.
+- Copyright and attribution, p. 2.
+
+### Coverage
+
+- The reference release contains 17 socio-economic outcomes and 19 socio-economic targets.
+- Data is available for 18 targets, with progressassessed for 15. 
+- The Agreement defines 146 socio-economic supporting indicators, of which 60 are reported in this release.
+- 52 reported indicators have time-series data.
+- The generated inventory identifies all 18 reported targets and all 60 reported supporting indicators.
+- Target 9B has no reported observations.
+- The four Priority Reforms do not yet have an agreed measurement approach for reporting progress.
+- Supporting indicator 13c is listed in Attachment 3 without a source table or data collection.
+
+### Statistical constraints
+
+- Observation availability and assessment availability are independent.
+- Percentage observations must not be universally constrained to a maximum of 100.
+- National targets must not be applied as formal jurisdictional targets.
+- Completed targets require an explicit assessment state.
+- Methodological changes may prevent valid comparisons across reporting periods.
+- Publisher table-reference discrepancies must be recorded and investigated rather than silently resolved.
+
+### Licensing
+
+The report is licensed under CC BY 4.0, excluding third-party material and the Commonwealth Coat of Arms.
+
+Report-level licensing does not automatically establish redistribution permissions for underlying third-party datasets.
+
+Attribution for transformed material:
+
+Source: based on Productivity Commission 2026 data, Closing the Gap Annual Data Compilation Report,
+July 2026, Canberra.
+The application must not imply endorsement by the Productivity Commission.
