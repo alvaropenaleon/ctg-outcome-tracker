@@ -142,3 +142,38 @@ The `Uncertainty` field contains confidence interval metadata. This must remain 
 - Verify confidence interval representation.
 - Verify official missing-value definitions.
 - Establish redistribution permissions.
+
+<br>
+
+# Release-wide source inventory
+
+The July 2026 reference release exposes 17 versioned CSV datasets covering socio-economic outcome areas 1–17.
+
+The generated structural inventory contains:
+
+- 252 distinct source tables.
+- 490 table, measure and unit combinations.
+- 185 target-related entries.
+- 305 supporting indicator entries.
+- 18 detected target identifiers.
+
+Source-table classifications and target identifiers are initially inferred from publisher naming conventions and require semantic reconciliation.
+
+The absence of a target from the downloadable datasets does not establish that the target is unavailable within the official framework.
+
+## Cross-source constraints
+
+- Age-standardised and non-age-standardised measurements must remain distinguishable.
+- Partial jurisdiction aggregates must not be presented as national totals.
+- Government responsibility must remain distinguishable from geographical coverage.
+- Population dimensions vary between source tables.
+- Measurement units and descriptive fields require source-specific interpretation.
+
+## Reproducibility
+
+The structural inventory is generated using
+`scripts/build_source_inventory.py`.
+
+Downloaded source datasets remain outside version control. Their versioned URLs and SHA-256 fingerprints are retained in the inventory.
+
+The generated inventory does not establish redistribution permissions or complete semantic mappings.
