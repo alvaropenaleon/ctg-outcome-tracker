@@ -36,6 +36,13 @@ FIELDS = [
     "archive_permission",
     "export_permission",
     "disposition",
+    "official_description",
+    "reported_table_reference",
+    "collection_name",
+    "collection_frequency",
+    "reported_disaggregation",
+    "metadata_source",
+    "metadata_sha256",
 ]
 
 
@@ -144,6 +151,102 @@ def inspect_dataset(path, source_url):
 
     return inventory
 
+def load_collection_metadata(path):
+    metadata = {}
+
+    with path.open(encoding="utf-8-sig", newline="") as file:
+        for row in csv.DictReader(file):
+            identifier = row.pop("framework_id")
+
+            if identifier in metadata:
+                raise ValueError(
+                    f"Duplicate metadata identifier: {identifier}"
+                )
+
+            metadata[identifier] = row
+
+    return metadata
+
+
+def enrich_inventory(inventory, metadata):
+    for record in inventory:
+        identifier = (
+            record["target_id"] or record["indicator_id"]
+        )
+
+        # Attachment 3 combines Targets 15A and 15B.
+        metadata_id = (
+            "15" if identifier in {"15A", "15B"}
+            else identifier
+        )
+
+        if metadata_id not in metadata:
+            raise ValueError(
+                f"Missing collection metadata: {identifier}"
+            )
+
+        record.update(metadata[metadata_id])
+
+        record["disposition"] = (
+            "identified_pending_semantic_and_rights_review"
+        )
+
+    return inventory
+
+def add_unavailable_entries(inventory, metadata):
+    unavailable = [
+        (
+            "9B",
+            "",
+            "target_measure",
+            "no_observations",
+            "No observations in the July 2026 release",
+        ),
+        (
+            "",
+            "13c",
+            "supporting_indicator",
+            "no_source_reported",
+            "No collection or source table reported in Attachment 3",
+        ),
+    ]
+
+    for number in range(1, 5):
+        unavailable.append((
+            f"PR{number}",
+            "",
+            "priority_reform",
+            "measurement_pending",
+            "Agreed measurement approach pending",
+        ))
+
+    for target, indicator, kind, availability, reason in unavailable:
+        record = dict.fromkeys(FIELDS, "not_applicable")
+
+        record.update({
+            "target_id": target,
+            "indicator_id": indicator,
+            "series_type": kind,
+            "source_table": "",
+            "release_date": RELEASE_DATE,
+            "discovery_url": RELEASE_URL,
+            "source_url": "",
+            "sha256": "",
+            "availability": availability,
+            "disposition": reason,
+            "metadata_source": (
+                "July 2026 Annual Data Compilation Report"
+            ),
+        })
+
+        identifier = target or indicator
+
+        if identifier in metadata:
+            record.update(metadata[identifier])
+
+        inventory.append(record)
+
+    return inventory
 
 def main():
     parser = argparse.ArgumentParser(
@@ -152,6 +255,15 @@ def main():
 
     parser.add_argument("data_directory", type=Path)
     parser.add_argument("output", type=Path)
+
+    parser.add_argument(
+        "--metadata",
+        type=Path,
+        default=(
+            Path(__file__).resolve().parents[1]
+            / "docs/data/attachment-3-metadata.csv"
+        ),
+    )
 
     args = parser.parse_args()
 
@@ -171,6 +283,13 @@ def main():
             f"Outcome {outcome}: "
             f"{len(records)} inventory entries"
         )
+
+    metadata = load_collection_metadata(args.metadata)
+    inventory = enrich_inventory(inventory, metadata)
+    inventory = add_unavailable_entries(
+        inventory,
+        metadata,
+    )
 
     temporary = args.output.with_suffix(".tmp")
 
