@@ -9,7 +9,7 @@ Reference releases: Productivity Commission's Closing the Gap Annual Data Compil
 
 <br>
 
-# Target 8 (Employment)
+## Target 8 (Employment)
 
 ### Source
 
@@ -69,7 +69,7 @@ Table `CtG8A.2` provides employment rates disaggregated by sex for Aboriginal an
 
 <br>
 
-# Target 11 (Youth detention)
+## Target 11 (Youth detention)
 
 ### Source
 
@@ -145,7 +145,7 @@ The `Uncertainty` field contains confidence interval metadata. This must remain 
 
 <br>
 
-# Release-wide source inventory
+## Release-wide source inventory
 
 The July 2026 reference release exposes 17 versioned CSV datasets covering socio-economic outcome areas 1–17.
 
@@ -179,7 +179,7 @@ Downloaded source datasets remain outside version control. Their versioned URLs 
 The generated inventory does not establish redistribution permissions or complete semantic mappings.
 
 
-# Official framework reconciliation
+## Official framework reconciliation
 
 Reference: Productivity Commission, Closing the Gap
 Annual Data Compilation Report, July 2026.
@@ -221,3 +221,81 @@ Attribution for transformed material:
 Source: based on Productivity Commission 2026 data, Closing the Gap Annual Data Compilation Report,
 July 2026, Canberra.
 The application must not imply endorsement by the Productivity Commission.
+
+
+<br>
+
+## Historical release comparison
+
+The July 2025 and July 2026 releases were compared using Outcomes 8, 11 and 16 as representative sources.
+
+### Structural findings
+
+| Outcome | Records (2025/2026) | Tables (2025/2026) |
+|---|---:|---:|
+| 8 | 760 / 863 | 12 / 14 |
+| 11 | 814 / 990 | 13 / 15 |
+| 16 | 405 / 488 | 11 / 11 |
+
+The comparison identified:
+
+- Added and removed descriptive columns.
+- Additional demographic dimensions.
+- Additional geographical aggregation fields.
+- New and removed source table identifiers.
+- Changes in measurement units and uncertainty representations.
+- Encoding differences between publication releases.
+
+The 2025 Outcome 11 and Outcome 16 files failed strict UTF-8 decoding but decoded successfully using Windows-1252. Publisher encoding remains unconfirmed.
+
+### Source fingerprints
+
+July 2025 SHA-256 fingerprints:
+
+- Outcome 8:`3c204e3a43e76f4b703c26ac2ab4a09f1acc3292be8d6199d979d9ea37785c36`
+- Outcome 11:`a30635a1a5497cd07702e1509553ccd3f2d0e0eedecfe1de91edbf0c7c56f394`
+- Outcome 16:`dd28d12efbc36312942f001472e0d71415677bef97237202a75e6b78f3a23588`
+
+### Implementation constraints
+
+- Preserve original source bytes and fingerprints.
+- Maintain release-specific source mappings.
+- Separate canonical indicator identities from publisher table identifiers.
+- Support extensible dimensions and measurement units.
+- Preserve historical publication versions.
+- Validate statistical comparability before combining observations across releases.
+- Record decoding decisions explicitly.
+- Do not interpret removed columns or tables as evidence that historical observations were deleted.
+
+
+### Observation reconciliation
+
+#### Target 8 (Stable observations)
+
+- All 56 extracted national actual values in CtG8A.1 match across the 2025 and 2026 releases after accounting for descriptive field and label changes.
+- The national employment rates remain 51.0% in 2016 and 55.7% in 2021, with matching numerator and denominator counts.
+- Observation type moved from Description2 to Description7. Denominator qualifications moved from Description7 to Description3.
+
+#### Target 11 (Historical revisions)
+
+- The national youth detention rate for 2023–24 was revised from 26.1 to 26.4 per 10,000.
+- The corresponding average daily detention count changed from 460.4 to 464.7, while the population denominator remained 176288.
+- Additional historical rate revisions were identified for 2019–20 through 2022–23.
+- The 2026 release introduces the 2024–25 observation of 25.7 per 10,000.
+- Observation type moved from Description3 to Description7. Measurement representation moved from Description2 to Description6.
+- Publication versions must remain independently recoverable. The cause of each numerical revision has not been independently established.
+
+#### Target 16 (Methodological discontinuity)
+
+- The primary measure changed from languages being spoken to languages being spoken/used.
+- The 2025 release reports 123 languages in 2018–19.
+- The 2026 release reports 177 languages in 2025–26.
+- These observations must not be treated as directly comparable. The 2026 Annual Data Compilation Report identifies methodological changes affecting progress assessment.
+- Historical source records must remain accessible, with explicit comparability restrictions.
+
+### Verification scope
+
+- The comparison covers representative national observations from the primary target tables for
+Outcomes 8, 11 and 16.
+- It does not establish equivalence across every jurisdiction, supporting indicator or demographic breakdown.
+

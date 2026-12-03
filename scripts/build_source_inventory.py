@@ -43,17 +43,28 @@ def classify_table(table):
     target = re.fullmatch(r"CtG(\d+)([A-Z])\.\d+", table)
 
     if target:
-        return (
-            target.group(1) + target.group(2),
-            "target_measure",
-        )
+        outcome, suffix = target.groups()
+
+        if outcome in {"9", "15"}:
+            target_id = outcome + suffix
+        elif suffix == "A":
+            target_id = outcome
+        else:
+            raise ValueError(
+                f"Unexpected target suffix: {table}"
+            )
+
+        return target_id, "", "target_measure"
 
     supporting = re.fullmatch(r"SE(\d+)([a-z])\.\d+", table)
 
     if supporting:
-        return "", "supporting_indicator"
+        indicator_id = "".join(supporting.groups())
+
+        return "", indicator_id, "supporting_indicator"
 
     raise ValueError(f"Unrecognised source table: {table}")
+
 
 
 def inspect_dataset(path, source_url):
@@ -92,7 +103,7 @@ def inspect_dataset(path, source_url):
     inventory = []
 
     for (table, measure, unit), rows in sorted(groups.items()):
-        target_id, series_type = classify_table(table)
+        target_id, indicator_id, series_type = classify_table(table)
 
         periods = sorted({
             row["Year"] for row in rows
@@ -106,7 +117,7 @@ def inspect_dataset(path, source_url):
 
         inventory.append({
             "target_id": target_id,
-            "indicator_id": "",
+            "indicator_id": indicator_id,
             "series_type": series_type,
             "source_table": table,
             "release_date": RELEASE_DATE,
