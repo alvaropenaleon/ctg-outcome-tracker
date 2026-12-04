@@ -34,7 +34,10 @@ The national policy endpoint is 62% by 2031.
 | Victoria | 2016 | 11300 | 19738 | 57.3 |
 | Victoria | 2021 | 17309 | 27928 | 62.0 |
 
-- The reported percentages reconcile with the corresponding numerator and denominator counts to one decimal place.
+- Published percentages are retained as authoritative observations.
+- Arithmetic reconciliation against published numerator and denominator counts permits a tolerance of 0.1 percentage points.
+- The Victorian 2016 observation demonstrates that published counts may not reproduce the published percentage exactly after rounding.
+- Calculated percentages must not overwrite published values.
 - The denominator excludes people whose labour force status was not stated, unknown or inadequately described.
 
 ### Demographic breakdowns
@@ -149,17 +152,25 @@ The `Uncertainty` field contains confidence interval metadata. This must remain 
 
 The July 2026 reference release exposes 17 versioned CSV datasets covering socio-economic outcome areas 1–17.
 
-The generated structural inventory contains:
+
+The enriched inventory contains:
 
 - 252 distinct source tables.
-- 490 table, measure and unit combinations.
-- 185 target-related entries.
-- 305 supporting indicator entries.
-- 18 detected target identifiers.
+- 490 source-derived table, measure and unit combinations.
+- 496 inventory entries in total.
+- 186 target-related entries, including unavailable Target 9B.
+- 306 supporting indicator entries, including unavailable indicator 13c.
+- Four Priority Reform entries awaiting an agreed measurement approach.
+- All 19 socio-economic targets and four Priority Reforms.
+- 60 reported supporting indicators and one explicitly unavailable indicator.
 
-Source-table classifications and target identifiers are initially inferred from publisher naming conventions and require semantic reconciliation.
+Collection metadata is enriched using Attachment 3 of the July 2026 Annual Data Compilation Report.
 
-The absence of a target from the downloadable datasets does not establish that the target is unavailable within the official framework.
+All 17 local source checksums have been verified against the inventory. The Target 8 checksum also matches the independently pinned reference checksum.
+
+Structural validation identified no duplicate inventory entries or malformed source hash values.
+
+Semantic interpretation and redistribution permissions remain subject to verification.
 
 ### Cross-source constraints
 
