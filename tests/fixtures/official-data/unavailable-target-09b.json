@@ -1,0 +1,11 @@
+
+{
+  "fixture": true,
+  "release": "synthetic-release",
+  "target_id": "9B",
+  "outcome_id": "9",
+  "availability": "no_observations",
+  "assessment_availability": "not_available",
+  "observations": [],
+  "reason": "No observations available in the reference release."
+}
