@@ -310,3 +310,41 @@ July 2025 SHA-256 fingerprints:
 Outcomes 8, 11 and 16.
 - It does not establish equivalence across every jurisdiction, supporting indicator or demographic breakdown.
 
+
+## Automated source reconciliation
+
+The representative source contracts are verified against the pinned July 2026 datasets using executable reconciliation scripts.
+
+### Execution
+
+```bash
+python3 scripts/reconcile_target_08.py \
+  ~/datasets/ctg/2026-07/target-08.csv
+
+python3 scripts/reconcile_target_11.py \
+  ~/datasets/ctg/2026-07/target-11.csv
+```
+
+### Verification results
+
+Both reconciliation scripts passed against the original downloaded datasets.
+
+Verified characteristics include:
+
+- Source fingerprints and structural integrity.
+- National and Victorian observations.
+- Numerator and denominator reconciliation.
+- Supported demographic breakdowns.
+- Calendar and financial-year reporting periods.
+- Fractional detention counts.
+- Policy trajectories and regression estimates.
+- Negative regression estimates and numeric zero.
+- Progress assessment codes and categorical confidence.
+- Separate uncertainty records.
+- Preservation of non-numeric source markers.
+
+The Target 8 arithmetic tolerance of 0.1 percentage points is a project-specific verification decision, not an official publisher tolerance.
+
+These checks establish reproducible source-level evidence. They do not establish redistribution permissions, complete semantic mappings or production ingestion correctness.
+
+
