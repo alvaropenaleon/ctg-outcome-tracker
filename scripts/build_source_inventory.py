@@ -296,7 +296,11 @@ def main():
     with temporary.open(
         "w", encoding="utf-8", newline=""
     ) as file:
-        writer = csv.DictWriter(file, fieldnames=FIELDS)
+        writer = csv.DictWriter(
+            file,
+            fieldnames=FIELDS,
+            lineterminator="\n",
+        )
         writer.writeheader()
         writer.writerows(inventory)
 

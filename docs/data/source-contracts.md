@@ -204,7 +204,7 @@ Relevant sections:
 ### Coverage
 
 - The reference release contains 17 socio-economic outcomes and 19 socio-economic targets.
-- Data is available for 18 targets, with progressassessed for 15. 
+- Data is available for 18 targets, with progress assessed for 15.
 - The Agreement defines 146 socio-economic supporting indicators, of which 60 are reported in this release.
 - 52 reported indicators have time-series data.
 - The generated inventory identifies all 18 reported targets and all 60 reported supporting indicators.
@@ -346,5 +346,3 @@ Verified characteristics include:
 The Target 8 arithmetic tolerance of 0.1 percentage points is a project-specific verification decision, not an official publisher tolerance.
 
 These checks establish reproducible source-level evidence. They do not establish redistribution permissions, complete semantic mappings or production ingestion correctness.
-
-
