@@ -56,6 +56,7 @@ Verified on 6 December 2026:
 - CycloneDX SBOM contained 58 packages; OSV-Scanner reported no known vulnerabilities.
 
 Security scans reflect known vulnerabilities at the time of scanning. Legacy Javalin dependencies have separate Dependabot alerts.
+Packaged runtime versions: Spring Boot 4.2.0, Apache Tomcat 11.0.27 and SQLite JDBC 3.53.4.0.
 
 ### Continuous integration
 
