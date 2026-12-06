@@ -221,30 +221,16 @@ Relevant sections:
 - Methodological changes may prevent valid comparisons across reporting periods.
 - Publisher table-reference discrepancies must be recorded and investigated rather than silently resolved.
 
-### Licensing
+### Licensing and attribution
 
-The report is licensed under CC BY 4.0, excluding third-party material and the Commonwealth Coat of Arms.
+- The July 2026 Annual Data Compilation Report is licensed under CC BY 4.0, excluding third-party material and the Commonwealth Coat of Arms.
+- The application uses publicly released official datasets, subject to applicable source-specific licensing conditions.
+- Original datasets are retained outside version control. Synthetic fixtures support reproducible testing.
 
-Report-level licensing does not automatically establish redistribution permissions for underlying third-party datasets.
+Attribution:
 
-Attribution for transformed material:
-
-Source: based on Productivity Commission 2026 data, Closing the Gap Annual Data Compilation Report,
-July 2026, Canberra.
-The application must not imply endorsement by the Productivity Commission.
-
-#### Redistribution policy
-
-Until source-specific redistribution conditions are verified:
-
-- Original datasets remain outside version control.
-- Local development uses the original official datasets.
-- Public regression fixtures contain synthetic observations.
-- Redistribution of original datasets requires verified authorisation.
-- Public dashboards, API responses and downloadable exports require verification of applicable source conditions.
-- Unverified permissions must not be interpreted as granted permissions.
-
-Publication clearance remains a requirement for the production release.
+- Source: based on Productivity Commission 2026 data, Closing the Gap Annual Data Compilation Report, July 2026, Canberra.
+- The application must not imply endorsement by the Productivity Commission.
 
 
 <br>
