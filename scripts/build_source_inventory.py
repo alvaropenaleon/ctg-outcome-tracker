@@ -5,8 +5,8 @@ import hashlib
 import re
 from collections import defaultdict
 from pathlib import Path
-
-from discover_sources import RELEASE_URL, discover_sources
+from discover_sources import RELEASE_URL
+from urllib.parse import parse_qs, urlsplit
 
 
 RELEASE_DATE = "2026-07-29"
@@ -72,10 +72,62 @@ def classify_table(table):
 
     raise ValueError(f"Unrecognised source table: {table}")
 
+def load_source_manifest(path):
+    sources = {}
 
+    with path.open(encoding="utf-8", newline="") as file:
+        reader = csv.DictReader(file, strict=True)
 
-def inspect_dataset(path, source_url):
+        for row in reader:
+            outcome = row["outcome"]
+
+            if outcome in sources:
+                raise ValueError(
+                    f"Duplicate source: {outcome}"
+                )
+
+            if row["filename"] != f"target-{outcome}.csv":
+                raise ValueError(
+                    f"Invalid filename: {outcome}"
+                )
+
+            if not re.fullmatch(
+                r"[0-9a-f]{64}", row["sha256"]
+            ):
+                raise ValueError(
+                    f"Invalid checksum: {outcome}"
+                )
+
+            url = urlsplit(row["source_url"])
+
+            if (
+                url.scheme != "https"
+                or url.hostname != "assets.pc.gov.au"
+                or not url.path.lower().endswith(".csv")
+                or not parse_qs(url.query).get("VersionId")
+            ):
+                raise ValueError(
+                    f"Invalid versioned URL: {outcome}"
+                )
+
+            sources[outcome] = row
+
+    expected = {f"{n:02d}" for n in range(1, 18)}
+
+    if set(sources) != expected:
+        raise ValueError("Incomplete source manifest")
+
+    return sources
+
+def inspect_dataset(path, source_url, expected_sha256):
     checksum = hashlib.sha256(path.read_bytes()).hexdigest()
+
+    if checksum != expected_sha256:
+        raise ValueError(
+            f"Source checksum mismatch: {path.name}\n"
+            f"Expected: {expected_sha256}\n"
+            f"Received: {checksum}"
+        )
     groups = defaultdict(list)
 
     with path.open(encoding="utf-8-sig", newline="") as file:
@@ -265,18 +317,31 @@ def main():
         ),
     )
 
+    parser.add_argument(
+        "--manifest",
+        type=Path,
+        default=(
+            Path(__file__).resolve().parents[1]
+            / "docs/data/source-manifest.csv"
+        ),
+    )
+
     args = parser.parse_args()
 
-    sources = discover_sources()
+    sources = load_source_manifest(args.manifest)
     inventory = []
 
-    for outcome, url in sorted(sources.items()):
-        path = args.data_directory / f"target-{outcome}.csv"
+    for outcome, source in sorted(sources.items()):
+        path = args.data_directory / source["filename"]
 
         if not path.is_file():
             raise FileNotFoundError(path)
 
-        records = inspect_dataset(path, url)
+        records = inspect_dataset(
+            path,
+            source["source_url"],
+            source["sha256"],
+        )
         inventory.extend(records)
 
         print(
