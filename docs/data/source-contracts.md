@@ -233,6 +233,19 @@ Source: based on Productivity Commission 2026 data, Closing the Gap Annual Data 
 July 2026, Canberra.
 The application must not imply endorsement by the Productivity Commission.
 
+#### Redistribution policy
+
+Until source-specific redistribution conditions are verified:
+
+- Original datasets remain outside version control.
+- Local development uses the original official datasets.
+- Public regression fixtures contain synthetic observations.
+- Redistribution of original datasets requires verified authorisation.
+- Public dashboards, API responses and downloadable exports require verification of applicable source conditions.
+- Unverified permissions must not be interpreted as granted permissions.
+
+Publication clearance remains a requirement for the production release.
+
 
 <br>
 
