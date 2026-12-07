@@ -12,6 +12,8 @@
 
 # Build files
 target
+__pycache__/
+*.py[cod]
 
 # Compiled class file
 *.class
