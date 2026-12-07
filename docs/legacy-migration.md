@@ -33,8 +33,8 @@ The historical build is retained for reproducibility. The new Spring Boot applic
 | `ctg.db` / `outcome` | 3,270 | Retire as official-measure source | Legacy Census-style measurements and the `population15plus` denominator do not match current official indicator definitions. |
 | `ctg.db` / `level2view` | 1,090 | Retire SQL/view; preserve as regression evidence | Provides historical outcome values used by Java queries that calculate unweighted averages of subgroup percentages. |
 | `ctg.db` / `lgaCompareView` | 530 | Retire Gap Score; adapt interaction | Derived Gap Scores are not official Closing the Gap progress assessments. |
-| `ctg_template.db` / `LGAs` | Not yet measured | Historical reference only | Establish source and rights before reusing any content. |
-| `ctg_template.db` / `PopulationStatistics` | Not yet measured | Historical reference only | Census age, sex and Indigenous-status data associated with teaching import scripts. |
+| `ctg_template.db` / `LGAs` | 563 | Historical reference only | Establish source and rights before reusing any content. |
+| `ctg_template.db` / `PopulationStatistics` | 45,780 | Historical reference only | Census age, sex and Indigenous-status data associated with teaching import scripts. |
 | `Movies.db` / teaching tables | Not relevant | Retire | Separate instructional dataset unrelated to Closing the Gap. |
 | `database/lga_indigenous_status_by_age_by_sex_census_2016.csv` | Not yet measured | Historical reference only | Verify the originating ABS product, licensing conditions and transformations before reuse. |
 | `database/create_tables.sql` | n/a | Retain for historical reproducibility | Documents the historical source/template schema. |
