@@ -151,6 +151,7 @@ def verify_http(source):
 
     gap = next((t for t in pages['Employment gap'] if t['id'] == 'table_id'), None)
     assert gap and data_rows(gap), 'Employment gap: expected populated results table'
+    assert len(data_rows(gap)) == 497, "Expected 497 legacy employment-gap rows"
     for row in data_rows(gap):
         assert len(row) >= 5, f'Incomplete gap row: {row}'
         for value in row[2:5]:
@@ -191,6 +192,7 @@ def verify_http(source):
                 expected_nearby.add(f'{name}, {state}')
         actual = {row[0] for row in rows}
         check_equal(actual, expected_nearby, 'Distance LGA selection (<100 km)')
+        assert len(actual) == 20, "Expected 20 legacy distance-comparison LGAs"
         for row in rows:
             assert len(row) >= 5
             assert len(row[2].split('.')[-1]) == 2, row
