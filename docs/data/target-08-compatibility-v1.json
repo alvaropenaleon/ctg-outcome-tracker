@@ -1,0 +1,94 @@
+{
+  "contract_format": 1,
+  "mapping_version": "target-08-pc2026-abs2011-25-v1",
+  "pc": {
+    "publisher": "Productivity Commission",
+    "collection": "Closing the Gap Annual Data Compilation Report",
+    "release": "2026-07-29",
+    "manifest": "source-manifest.csv",
+    "outcome": "08",
+    "headers": ["Table_Number", "Year", "Measure", "Age", "Sex", "Indigenous_Status", "Remoteness", "SEIFA_IRSD", "Description1", "Description2", "Description3", "Description4", "Description6", "Description7", "Data_Source", "Unit", "NSW", "Vic", "Qld", "WA", "SA", "Tas", "ACT", "NT", "Total", "Aust"],
+    "selector": {
+      "Table_Number": "CtG8A.1",
+      "Measure": "People aged 25-64 years who are employed",
+      "Indigenous_Status": "Aboriginal and Torres Strait Islander people",
+      "Age": "25-64 years old",
+      "Sex": "All people",
+      "Remoteness": "All areas",
+      "SEIFA_IRSD": "",
+      "Description2": "",
+      "Description4": "",
+      "Description6": "",
+      "Description7": "Actual"
+    }
+  },
+  "abs": {
+    "publisher": "Australian Bureau of Statistics",
+    "collection": "Data by region (1410.0)",
+    "release": "2011-25",
+    "initial_release_date": "2025-11-11",
+    "updated_at": "2026-11-10T11:30:00+11:00",
+    "publisher_revision_id": null,
+    "dataflow": "ABS:ABS_REGIONAL_ASGS2021(1.7.0)",
+    "release_url": "https://www.abs.gov.au/methodologies/data-region-methodology/2011-25",
+    "geography_field": "ASGS_2021",
+    "frequency": "A",
+    "unit_multiplier": "",
+    "headers": ["DATAFLOW", "MEASURE", "REGIONTYPE", "ASGS_2021", "FREQUENCY", "TIME_PERIOD", "OBS_VALUE", "UNIT_MEASURE", "UNIT_MULT", "OBS_STATUS", "OBS_COMMENT"],
+    "extracts": {
+      "australia.csv": {
+        "sha256": "1a732900e09b13310f2fd33aabf63c96feec68f6ef42f0901997acce0c5962b9",
+        "url": "https://data.api.abs.gov.au/rest/data/ABS_REGIONAL_ASGS2021/ING_LFSP1+ING_LFSP2+ING_LFSP3.AUS.AUS.A?startPeriod=2016&endPeriod=2021&format=csv",
+        "region_type": "AUS", "region_code": "AUS",
+        "periods": ["2016", "2021"], "items": ["ING_LFSP1", "ING_LFSP2", "ING_LFSP3"]
+      },
+      "victoria.csv": {
+        "sha256": "ede4a9bb9d6771d385f846974536445a2314da6d781a7e05e088234571ad0a90",
+        "url": "https://data.api.abs.gov.au/rest/data/ABS_REGIONAL_ASGS2021/ING_LFSP1+ING_LFSP2+ING_LFSP3.STE.2.A?startPeriod=2016&endPeriod=2021&format=csv",
+        "region_type": "STE", "region_code": "2",
+        "periods": ["2016", "2021"], "items": ["ING_LFSP1", "ING_LFSP2", "ING_LFSP3"]
+      },
+      "victoria-context.csv": {
+        "sha256": "a5fd91e7807bb91a2aa5eac3f6e6b9c554bd07734942f161f485c28e05791341",
+        "url": "https://data.api.abs.gov.au/rest/data/ABS_REGIONAL_ASGS2021/ING_EMP3.STE.2.A?startPeriod=2021&endPeriod=2021&format=csv",
+        "region_type": "STE", "region_code": "2",
+        "periods": ["2021"], "items": ["ING_EMP3"]
+      }
+    }
+  },
+  "pc_geography_columns": {"AUS": {"AUS": "Aust"}, "STE": {"2": "Vic"}},
+  "measures": {
+    "ING_LFSP1": {
+      "label": "Closing the Gap Target 8 - People aged 25-64 years - Census : Employed (no.)",
+      "unit": "PSNS", "classification": "unverified",
+      "pc_selector": {"Description1": "People who are employed", "Description3": "", "Unit": "no."}
+    },
+    "ING_LFSP2": {
+      "label": "Closing the Gap Target 8 - People aged 25-64 years - Census : Employed (%)",
+      "unit": "PCT", "classification": "unverified",
+      "pc_selector": {"Description1": "People who are employed", "Description3": "", "Unit": "%"}
+    },
+    "ING_LFSP3": {
+      "label": "Closing the Gap Target 8 - People aged 25-64 years - Census : Total applicable population aged 25-64 years (no.)",
+      "unit": "PSNS", "classification": "unverified",
+      "pc_selector": {
+        "Description1": "People counted in the Census",
+        "Description3": "Excludes people for whom labour force status was not stated; unknown; or inadequately described",
+        "Unit": "no."
+      }
+    },
+    "ING_EMP3": {
+      "label": "Labour force status - Census : % of total Census responding population employed",
+      "unit": "PCT", "classification": "contextual_only",
+      "population": "Responding Aboriginal and Torres Strait Islander Census population aged 15–64"
+    }
+  },
+  "unresolved": {
+    "denominator": "The ABS applicable population requires confirmation against the PC denominator.",
+    "residence": "Confirm usual residence rules and national inclusion of Other Territories for these extracts.",
+    "exclusions": "Check overseas visitors, unstated Indigenous status and unknown, unstated or inadequately described labour force status.",
+    "geographic_vintage": "The ABS flow identifies ASGS 2021 (Edition 3). The Victoria workbook Dataset Info sheet names ASGS 2016. Item- and period-specific correspondence to PC geographies is unverified.",
+    "methodology": "Cross-publisher counting and confidentiality treatment have not been reconciled. The reason for the Victoria 2016 difference is unknown.",
+    "rights": "Source-specific public redistribution and export require review."
+  }
+}

@@ -70,6 +70,59 @@ Table `CtG8A.2` provides employment rates disaggregated by sex for Aboriginal an
 - Source-specific redistribution and attribution conditions.
 - Independent reconciliation against published tables.
 
+### ABS employment compatibility pilot
+
+The offline review compares three Census items in *ABS Data by region, 2011–25* with explicitly labelled actuals in PC table `CtG8A.1`. The ABS update is dated 10 November 2026. The responses identify dataflow `ABS:ABS_REGIONAL_ASGS2021(1.7.0)`. The PC remains authoritative for the official target, trajectory and assessment. The release-specific contract records the exact query URLs, fingerprints, original ABS labels, PC selectors, units and expected joint slices. [Pilot contract](target-08-compatibility-v1.json) · [ABS release and methodology](https://www.abs.gov.au/methodologies/data-region-methodology/2011-25) · [PC Target 8 specifications](https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/economic-participation/)
+
+| Geography and Census year | Employed persons, PC / ABS (`ING_LFSP1`) | Published percentage, PC / ABS (`ING_LFSP2`) | Applicable population, PC / ABS (`ING_LFSP3`) |
+|---|---:|---:|---:|
+| Australia 2016 | 134646 / 134646 | 51.0 / 51 | 264129 / 264129 |
+| Australia 2021 | 188797 / 188797 | 55.7 / 55.7 | 338967 / 338967 |
+| Victoria 2016 | **11300 / 11306** | 57.3 / 57.3 | 19738 / 19738 |
+| Victoria 2021 | 17309 / 17309 | 62.0 / 62 | 27928 / 27928 |
+
+On 11 December 2026 the original-file run paired 12 unique cells. Eleven agreed numerically. ABS reported six more employed people in Victoria in 2016. The cause is unresolved. All three proposed relationships have classification `unverified`. Victoria’s fourth ABS item, `ING_EMP3`, was 57.9% in 2021 and is `contextual_only` because its responding population is aged 15–64. Exact-equivalence approvals total zero. [ABS items and geographic coverage](https://www.abs.gov.au/methodologies/data-region-methodology/2011-25/14100DO0010_2011-25.xlsx)
+
+The ABS denominator exclusions, residence rules, treatment of Other Territories and handling of unstated status still require item-level reconciliation. The API identifies ASGS Edition 3 (2021). The `Dataset Info` sheet of the Victoria workbook identifies ASGS 2016. Retain both claims pending review by geography and observation period. [ABS dataflow](https://data.api.abs.gov.au/rest/dataflow/ABS/ABS_REGIONAL_ASGS2021/1.7.0) · [Victoria workbook](https://dbr.abs.gov.au/processedData/xlsx/STE_2.xlsx)
+
+#### Private evidence and reproduction
+
+The private archive at `~/datasets/ctg/abs/2026-11/target-08/` contains three untouched SDMX-CSV responses, the dataflow and structure XML, the item list and the Victoria workbook. Its `manifest.json` records URLs and query parameters, collection and update, filenames, sizes, SHA-256, available dataflow identifiers, attribution and rights status. Acquisition times use the original downloaded files’ UTC modification times as local completion evidence. The ABS publisher revision identifier is unknown. Public redistribution and export remain under review. Credit the Australian Bureau of Statistics and the underlying Census collection, cite the release and identify adaptations. [ABS terms](https://www.abs.gov.au/website-privacy-copyright-and-disclaimer) · [ABS attribution guidance](https://www.abs.gov.au/how-cite-abs-sources)
+
+Run the comparison and checks from the repository root. They use the Python standard library.
+
+```sh
+pc_dir="$HOME/datasets/ctg/2026-07"
+abs_dir="$HOME/datasets/ctg/abs/2026-11/target-08"
+work=$(mktemp -d)
+python3 -B scripts/profile_abs_target_08.py --pc "$pc_dir/target-08.csv" \
+  --abs "$abs_dir/australia.csv" --abs "$abs_dir/victoria.csv" \
+  --abs "$abs_dir/victoria-context.csv" --output "$work/review.json"
+python3 -B scripts/test_abs_target_08.py
+python3 -B scripts/test_ux_capabilities.py
+python3 -B scripts/test_semantic_feasibility.py
+python3 -B scripts/reconcile_target_08.py "$pc_dir/target-08.csv"
+python3 -B scripts/reconcile_target_11.py "$pc_dir/target-11.csv"
+```
+
+The Python 3.9.6 and 3.13.13 original-file runs used opposite input orders. `cmp` verified identical 26,927-byte JSON reports with SHA-256 `81d5fd39c24cedc192abead98ced0d1f3bac0229ebdd744304492314565df994`. A copy is held at `~/datasets/ctg/audit/abs-target-08-v1/review.json`. The 14 synthetic pilot tests passed on both interpreters. The PC reader requires the selected manifest row’s release date to match the contract exactly, including when the artifact checksum is valid. The 8 UX tests, 3 semantic tests and both original PC reconciliations also passed.
+
+Each compared cell retains its source artifact, one-based data record, column, raw value and original dimension fields. The SDMX parser also retains the status, multiplier and comment. A blank, nonnumeric marker or qualified ABS value yields `not_compared`. The comparison uses decimal subtraction (ABS minus PC). The PC role must be explicitly actual and free of conflict or uncertainty. The returned ABS CSV has no observation-role field, so its role stays `unlabelled`. Unknown hashes, structures, flows, units, missing expected cells and ambiguous keys fail before a report is written. An existing identical output can be reused. Different evidence requires a fresh path.
+
+The UX inventory is generated locally. For the 29 July 2026 release it has 496 records and 36 columns. All 490 source-backed entries are pending semantic, boundary and rights review. The same shell can reproduce its digest.
+
+```sh
+python3 -B scripts/build_ux_capabilities.py "$pc_dir" "$work/ux.csv"
+shasum -a 256 "$work/ux.csv"
+# 6107e3b89f18509ff026073604278fb28ba15bd48a62055da52254f926c1497c
+```
+
+#### Contracts for the next implementation
+
+`--contract` selects an independent mapping version. Each report identifies the contract digest, publishers, collection releases, known source revisions, raw checksums and observation periods. The application publication snapshot is null. A changed input under the same publisher release needs a separately reviewed fingerprint and a new output path.
+
+The next independently testable patch would use the two original Target 8 releases to exercise mapping selection by publisher, collection, release, structure and revision evidence. Both source adapters could emit a common cell with a publisher-qualified series and slice key, raw and typed value, unit, status, observation role, uncertainty, geography edition and source locator. Comparing the 56 stable national cells across different artifacts would test that identity independently of filenames, row order and release-specific description columns. Target 11’s revisions and Target 16’s method break provide subsequent tests for supersession and comparison restrictions. Database migrations, publication snapshots and production acquisition belong to their existing roadmap issues.
+
 <br>
 
 ## Target 11 (Youth detention)
