@@ -1,0 +1,1314 @@
+{
+  "format": 1,
+  "mapping_version": "ctg03-analytical-v1",
+  "pc_release": "2026-07-29",
+  "definitions": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "16",
+    "17",
+    "9A",
+    "9B",
+    "15A",
+    "15B",
+    "PR1",
+    "PR2",
+    "PR3",
+    "PR4"
+  ],
+  "abs_manifest_sha256": "75ed03c896bb78342c1e278b7990b523bdabb8bda19589d4ac811f32b550652c",
+  "target_08_contract_sha256": "5fe6739deb091017af53541397afc724eab7859346036383ffd07029ae1206fa",
+  "historical_sources": {
+    "08": {
+      "publisher": "Productivity Commission",
+      "collection": "Closing the Gap Annual Data Compilation Report",
+      "release": "2025-07-30",
+      "release_url": "https://www.pc.gov.au/closing-the-gap-data/annual-data-report/2025/",
+      "filename": "target-08.csv",
+      "sha256": "3c204e3a43e76f4b703c26ac2ab4a09f1acc3292be8d6199d979d9ea37785c36",
+      "decoding": "utf-8-sig",
+      "publisher_revision_id": null,
+      "retrieved_at": null
+    },
+    "11": {
+      "publisher": "Productivity Commission",
+      "collection": "Closing the Gap Annual Data Compilation Report",
+      "release": "2025-07-30",
+      "release_url": "https://www.pc.gov.au/closing-the-gap-data/annual-data-report/2025/",
+      "filename": "target-11.csv",
+      "sha256": "a30635a1a5497cd07702e1509553ccd3f2d0e0eedecfe1de91edbf0c7c56f394",
+      "decoding": "cp1252",
+      "publisher_revision_id": null,
+      "retrieved_at": null
+    },
+    "16": {
+      "publisher": "Productivity Commission",
+      "collection": "Closing the Gap Annual Data Compilation Report",
+      "release": "2025-07-30",
+      "release_url": "https://www.pc.gov.au/closing-the-gap-data/annual-data-report/2025/",
+      "filename": "target-16.csv",
+      "sha256": "dd28d12efbc36312942f001472e0d71415677bef97237202a75e6b78f3a23588",
+      "decoding": "cp1252",
+      "publisher_revision_id": null,
+      "retrieved_at": null
+    }
+  },
+  "historical_cases": {
+    "11": [
+      {
+        "name": "detention_rate",
+        "previous_record": 22,
+        "current_record": 29,
+        "geography": "Aust",
+        "period": "2023-24"
+      },
+      {
+        "name": "daily_population",
+        "previous_record": 24,
+        "current_record": 31,
+        "geography": "Aust",
+        "period": "2023-24"
+      },
+      {
+        "name": "december_denominator",
+        "previous_record": 27,
+        "current_record": 34,
+        "geography": "Aust",
+        "period": "2023"
+      }
+    ],
+    "16": [
+      {
+        "name": "languages_spoken_or_used",
+        "previous_record": 9,
+        "current_record": 13,
+        "geography": "Aust"
+      }
+    ]
+  },
+  "review_profiles": {
+    "engineering": {
+      "status": "engineering_review",
+      "reviewer": "Codex / Issue 3 source inspection",
+      "statistical_signoff": "pending",
+      "rights_signoff": "pending"
+    }
+  },
+  "rights_profiles": {
+    "private_only": {
+      "display": "unverified",
+      "export": "unverified"
+    }
+  },
+  "comparison_axes": {
+    "census_context": {
+      "population": {
+        "status": "unverified",
+        "evidence": "See the publisher labels and enumerated PC source dimensions. Applicability and usual residence need reconciliation."
+      },
+      "denominator": {
+        "status": "unverified",
+        "evidence": "Compare the published applicable population with the PC counting and non-response rules."
+      },
+      "indigenous_status": {
+        "status": "unverified",
+        "evidence": "Both sources label the Indigenous population. Treatment of unstated status requires review."
+      },
+      "sex": {
+        "status": "unverified",
+        "evidence": "Selected PC all-persons breakdown. No sex-specific ABS pair in this selection."
+      },
+      "geography": {
+        "status": "unverified",
+        "evidence": "Use only the pinned PC column and ABS geography. Correspondence has not been certified."
+      },
+      "boundary_edition": {
+        "status": "unverified",
+        "evidence": "The workbook cites ASGS 2016, the ABS flow names ASGS 2021, and the item list field concerns LGA boundaries."
+      },
+      "method": {
+        "status": "unverified",
+        "evidence": "Counting, residence, non-response and confidentiality treatments require publisher evidence."
+      },
+      "availability": {
+        "status": "unverified",
+        "evidence": "Keep source markers and uncertainty qualifiers. No authority to assign a meaning to an undocumented token."
+      },
+      "rights": {
+        "status": "unverified",
+        "evidence": "PC and ABS source-specific display, attribution and export decisions are pending."
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "attainment",
+      "outcome": "05",
+      "compatibility": "unverified",
+      "operations": [
+        "inspect_pair"
+      ],
+      "ui": {
+        "inspect_pair": "internal_pair_table"
+      },
+      "methodology": {
+        "references": [
+          "https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/student-learning-potential/",
+          "https://www.abs.gov.au/methodologies/data-region-methodology/2011-25"
+        ],
+        "finding": "People aged 20–24 attaining Year 12 or equivalent or Certificate III or higher.",
+        "restrictions": "Victoria only, 2016 and 2021. Verify item-specific population, applicability, non-response exclusions, residence, confidentiality treatment and boundary edition.",
+        "comparison_axes": {
+          "definition": {
+            "status": "unverified",
+            "evidence": "People aged 20–24 attaining Year 12 or equivalent or Certificate III or higher."
+          },
+          "age": {
+            "status": "qualified",
+            "evidence": "20–24 years in both headline labels."
+          },
+          "period": {
+            "status": "observed",
+            "evidence": "Selected Census observations for 2016 and 2021."
+          },
+          "unit": {
+            "status": "observed",
+            "evidence": "Original persons and percent identifiers and corresponding PC units accompany each cell."
+          }
+        }
+      },
+      "workbook_items": {
+        "ING_YR12C3P1": {
+          "2016": 17,
+          "2021": 7
+        },
+        "ING_YR12C3P2": {
+          "2016": 15,
+          "2021": 5
+        },
+        "ING_YR12C3P3": {
+          "2016": 20,
+          "2021": 10
+        }
+      },
+      "abs_artifacts": [
+        "STE_2.xlsx",
+        "14100DO0010_2011-25.xlsx"
+      ],
+      "evidence_sha256": "4a7ecd831881f2deee06627d2ba81dfe95cda6cf3e8f9a89d2145df9e7edf9bf",
+      "tables": [
+        "CtG5A.1"
+      ],
+      "relationship": "pc_abs",
+      "review_profile": "engineering",
+      "rights_profile": "private_only",
+      "axes_profile": "census_context",
+      "availability": "observed",
+      "publisher_review": {
+        "base_evidence_sha256": "4a7ecd831881f2deee06627d2ba81dfe95cda6cf3e8f9a89d2145df9e7edf9bf",
+        "default_classification": "reviewed_compatible_comparison",
+        "question": "Compare the two separately published Victoria Census totals, percentages and applicable populations in 2016 and 2021.",
+        "methodology": "Table 1 (d) covers Year 12 or equivalent or Certificate III and above, ages 20–24. Certificate level undefined alone does not qualify. Apply the qualification/school-response exclusions together. PC uses INGP, YR12C3P or HSCP × QALLP, AGE5P and usual-residence ASGS.",
+        "ui_restriction": "Label both sources, age/population, year, unit and release. No map, pooling, official substitution or derived progress.",
+        "rights": [
+          "abs_aggregates",
+          "pc_compilation",
+          "unpublished_abs"
+        ],
+        "references": [
+          "pc5",
+          "pc_local",
+          "abs_origin",
+          "dbr",
+          "asgs",
+          "asgs_changes"
+        ],
+        "review_sha256": "1e9c05372a1c18f458cf5c96f21281408d23d312f8e4784a25cccfd12c3d6e02"
+      }
+    },
+    {
+      "id": "engagement",
+      "outcome": "07",
+      "compatibility": "unverified",
+      "operations": [
+        "inspect_pair"
+      ],
+      "ui": {
+        "inspect_pair": "internal_pair_table"
+      },
+      "methodology": {
+        "references": [
+          "https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/youth-engagement/",
+          "https://www.abs.gov.au/methodologies/data-region-methodology/2011-25"
+        ],
+        "finding": "People aged 15–24 fully engaged in employment, education or training. PC actuals use Description2.",
+        "restrictions": "Victoria only, 2016 and 2021. Verify item-specific population, applicability, non-response exclusions, residence, confidentiality treatment and boundary edition.",
+        "comparison_axes": {
+          "definition": {
+            "status": "unverified",
+            "evidence": "People aged 15–24 fully engaged in employment, education or training. PC actuals use Description2."
+          },
+          "age": {
+            "status": "qualified",
+            "evidence": "15–24 years in both headline labels."
+          },
+          "period": {
+            "status": "observed",
+            "evidence": "Selected Census observations for 2016 and 2021."
+          },
+          "unit": {
+            "status": "observed",
+            "evidence": "Original persons and percent identifiers and corresponding PC units accompany each cell."
+          }
+        }
+      },
+      "workbook_items": {
+        "ING_EETPH1": {
+          "2016": 17,
+          "2021": 7
+        },
+        "ING_EETPH2": {
+          "2016": 15,
+          "2021": 5
+        },
+        "ING_EETPH3": {
+          "2016": 20,
+          "2021": 10
+        }
+      },
+      "abs_artifacts": [
+        "STE_2.xlsx",
+        "14100DO0010_2011-25.xlsx"
+      ],
+      "evidence_sha256": "8acbf42151982068c7cd212ef636e55c0aa6a7bcb497a3c18e20d660301716ef",
+      "tables": [
+        "CtG7A.1"
+      ],
+      "relationship": "pc_abs",
+      "review_profile": "engineering",
+      "rights_profile": "private_only",
+      "axes_profile": "census_context",
+      "availability": "observed",
+      "publisher_review": {
+        "base_evidence_sha256": "8acbf42151982068c7cd212ef636e55c0aa6a7bcb497a3c18e20d660301716ef",
+        "default_classification": "reviewed_compatible_comparison",
+        "question": "Compare the two separately published Victoria Census totals, percentages and applicable populations in 2016 and 2021.",
+        "methodology": "Footnote (f) and PC EETP cover full-time work/study or combined work and study irrespective of hours, ages 15–24. Exclude unresolved engagement, including the partially known category, from the denominator.",
+        "ui_restriction": "Label both sources, age/population, year, unit and release. No map, pooling, official substitution or derived progress.",
+        "rights": [
+          "abs_aggregates",
+          "pc_compilation",
+          "unpublished_abs"
+        ],
+        "references": [
+          "pc7",
+          "pc_local",
+          "abs_origin",
+          "dbr",
+          "asgs",
+          "asgs_changes"
+        ],
+        "review_sha256": "0f40ff35cefd9b8c110efe26ce4dde1172b5fe07fc053e3d1dded7097f34584c"
+      }
+    },
+    {
+      "id": "housing",
+      "outcome": "09",
+      "compatibility": "unverified",
+      "operations": [
+        "inspect_pair"
+      ],
+      "ui": {
+        "inspect_pair": "internal_pair_table"
+      },
+      "methodology": {
+        "references": [
+          "https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/housing/",
+          "https://www.abs.gov.au/methodologies/data-region-methodology/2011-25"
+        ],
+        "finding": "People living in appropriately sized dwellings. PC denominator requires a determined housing suitability.",
+        "restrictions": "Victoria only, 2016 and 2021. Verify item-specific population, applicability, non-response exclusions, residence, confidentiality treatment and boundary edition.",
+        "comparison_axes": {
+          "definition": {
+            "status": "unverified",
+            "evidence": "People living in appropriately sized dwellings. PC denominator requires a determined housing suitability."
+          },
+          "age": {
+            "status": "qualified",
+            "evidence": "PC all ages and ABS applicable population in dwellings. Confirm exclusions."
+          },
+          "period": {
+            "status": "observed",
+            "evidence": "Selected Census observations for 2016 and 2021."
+          },
+          "unit": {
+            "status": "observed",
+            "evidence": "Original persons and percent identifiers and corresponding PC units accompany each cell."
+          }
+        }
+      },
+      "workbook_items": {
+        "ING_HOSD1": {
+          "2016": 20,
+          "2021": 7
+        },
+        "ING_HOSD2": {
+          "2016": 18,
+          "2021": 5
+        },
+        "ING_HOSD11": {
+          "2016": 23,
+          "2021": 10
+        }
+      },
+      "abs_artifacts": [
+        "STE_2.xlsx",
+        "14100DO0010_2011-25.xlsx"
+      ],
+      "evidence_sha256": "34311845cd18fe5dc289895fb79e13ddda607284a409e71cec13170b6f118930",
+      "tables": [
+        "CtG9A.1"
+      ],
+      "relationship": "pc_abs",
+      "review_profile": "engineering",
+      "rights_profile": "private_only",
+      "axes_profile": "census_context",
+      "availability": "observed",
+      "publisher_review": {
+        "base_evidence_sha256": "34311845cd18fe5dc289895fb79e13ddda607284a409e71cec13170b6f118930",
+        "default_classification": "reviewed_compatible_comparison",
+        "question": "Compare the two separately published Victoria Census totals, percentages and applicable populations in 2016 and 2021.",
+        "methodology": "Footnote (h) and PC HOSD × INGP × enumeration geography × UAICP count people at home in classifiable private dwellings under CNOS. Exclude indeterminate suitability. The denominator counts applicable people, including those requiring extra bedrooms.",
+        "ui_restriction": "Label both sources, age/population, year, unit and release. No map, pooling, official substitution or derived progress.",
+        "rights": [
+          "abs_aggregates",
+          "pc_compilation",
+          "unpublished_abs"
+        ],
+        "references": [
+          "pc9",
+          "pc_local",
+          "abs_origin",
+          "dbr",
+          "asgs",
+          "asgs_changes"
+        ],
+        "review_sha256": "2ae3bf735aaeefea061bd3ad6db94c196a24067c5932a201c97cdc06d0474258"
+      }
+    },
+    {
+      "id": "employment-pairs",
+      "outcome": "08",
+      "compatibility": "unverified",
+      "operations": [
+        "inspect_pair"
+      ],
+      "ui": {
+        "inspect_pair": "internal_pair_table"
+      },
+      "methodology": {
+        "references": [
+          "https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/economic-participation/",
+          "https://www.abs.gov.au/methodologies/data-region-methodology/2011-25"
+        ],
+        "finding": "Three Census items for employed people aged 25–64, reported percentage and applicable population.",
+        "restrictions": "Denominator, exclusions, residence, Other Territories, counting method and boundary correspondence require review. The six-person difference is unexplained.",
+        "comparison_axes": {
+          "definition": {
+            "status": "unverified",
+            "evidence": "Three Census items for employed people aged 25–64, reported percentage and applicable population."
+          },
+          "age": {
+            "status": "qualified",
+            "evidence": "25–64 years in both headline labels."
+          },
+          "period": {
+            "status": "observed",
+            "evidence": "Selected Census observations for 2016 and 2021."
+          },
+          "unit": {
+            "status": "observed",
+            "evidence": "Original persons and percent identifiers and corresponding PC units accompany each cell."
+          }
+        }
+      },
+      "abs_artifacts": [
+        "australia.csv",
+        "victoria.csv"
+      ],
+      "evidence_sha256": "551d82b8def7844acf4a93691fe136e761da9c24cb32e607b71e1c1da2b8ce52",
+      "tables": [
+        "CtG8A.1"
+      ],
+      "relationship": "pc_abs",
+      "review_profile": "engineering",
+      "rights_profile": "private_only",
+      "axes_profile": "census_context",
+      "availability": "observed",
+      "publisher_review": {
+        "base_evidence_sha256": "551d82b8def7844acf4a93691fe136e761da9c24cb32e607b71e1c1da2b8ce52",
+        "default_classification": "reviewed_compatible_comparison",
+        "question": "Compare published Census employment components for ages 25–64 at the named aggregate.",
+        "methodology": "Footnote (g) excludes unstated responses. PC includes employed people away from work and excludes unknown/inadequately described labour-force status, overseas visitors and unstated Indigenous status. All sexes, all areas. The ASGS country includes Other Territories. Table 1 supplies code 9 Census cells at both dates alongside AUS. Qualified comparison is limited to published national totals. The detailed exact tabulation and adjustment sequence remain unverified.",
+        "ui_restriction": "Inspect both original cells and published percentages. Keep arithmetic derived from released counts separate.",
+        "rights": [
+          "abs_aggregates",
+          "pc_compilation",
+          "unpublished_abs"
+        ],
+        "references": [
+          "pc8",
+          "lfsp",
+          "pc_local",
+          "abs_origin",
+          "dbr",
+          "asgs",
+          "asgs_changes"
+        ],
+        "exceptions": [
+          {
+            "match": {
+              "region_code": "2",
+              "period": "2016",
+              "item": "ING_LFSP1"
+            },
+            "expected_cells": 1,
+            "classification": "unverified_due_to_specific_missing_evidence",
+            "missing": "Lineage of the supplied PC 2016 employed count versus the released ABS gross count, including source table selection, version and disclosure treatment.",
+            "consulted": [
+              "pc8",
+              "dbr",
+              "abs_origin"
+            ],
+            "action": "Ask PC/ABS to reconcile CtG8A.1 O23 with ABS Table 1 CS20 and ING_POP F97, identifying which extraction or revision produced each count."
+          }
+        ],
+        "review_sha256": "745aeca5ec2d84a3f3f64f54037f015f51433c176c4cdb610995b59d62a08826"
+      }
+    },
+    {
+      "id": "employment-context",
+      "outcome": "08",
+      "compatibility": "contextual_only",
+      "operations": [
+        "standalone"
+      ],
+      "ui": {
+        "standalone": "labelled_point_and_table"
+      },
+      "methodology": {
+        "references": [
+          "https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/economic-participation/",
+          "https://www.abs.gov.au/methodologies/data-region-methodology/2011-25"
+        ],
+        "finding": "The responding population for ING_EMP3 is aged 15–64. The official measure covers ages 25–64.",
+        "restrictions": "Victoria 2021 only. Label the independent release, source and age range. No cross-source difference, substitution or map.",
+        "comparison_axes": {
+          "definition": {
+            "status": "unverified",
+            "evidence": "The responding population for ING_EMP3 is aged 15–64. The official measure covers ages 25–64."
+          },
+          "age": {
+            "status": "qualified",
+            "evidence": "ABS responding population aged 15–64 versus the PC 25–64 population."
+          },
+          "period": {
+            "status": "observed",
+            "evidence": "One 2021 ABS observation."
+          },
+          "unit": {
+            "status": "observed",
+            "evidence": "Percentage."
+          }
+        }
+      },
+      "abs_artifacts": [
+        "victoria-context.csv"
+      ],
+      "evidence_sha256": "74c2fd50878286392fb477485953f10bfa8cd793da1baa1bc5ae1a815f4c5940",
+      "tables": [
+        "CtG8A.1"
+      ],
+      "relationship": "pc_abs",
+      "review_profile": "engineering",
+      "rights_profile": "private_only",
+      "axes_profile": "census_context",
+      "availability": "observed",
+      "publisher_review": {
+        "base_evidence_sha256": "74c2fd50878286392fb477485953f10bfa8cd793da1baa1bc5ae1a815f4c5940",
+        "default_classification": "contextual_only",
+        "question": "Can ING_EMP3 stand in for the official employment percentage?",
+        "methodology": "Responding population aged 15–64, compared with ages 25–64 in the official rate. Victoria 2021 only.",
+        "ui_restriction": "Distinct source card and age label. No cross-source delta.",
+        "rights": [
+          "abs_aggregates",
+          "pc_compilation",
+          "unpublished_abs"
+        ],
+        "references": [
+          "pc8",
+          "dbr"
+        ],
+        "review_sha256": "af0c774bc3ce775d897bc42534dbfacad950eb21d1c63dd7b6d210c3199be667"
+      }
+    },
+    {
+      "id": "employment-geographies",
+      "outcome": "08",
+      "compatibility": "unverified",
+      "operations": [
+        "within_pc_compare"
+      ],
+      "ui": {
+        "within_pc_compare": "paired_dots_and_table"
+      },
+      "methodology": {
+        "references": [
+          "https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/economic-participation/"
+        ],
+        "finding": "Explicit Actual percentage in a single 2021 source row, Aboriginal and Torres Strait Islander people aged 25–64, all sexes and areas.",
+        "restrictions": "Compare only the two selected jurisdiction cells. A map requires approved boundary concordance."
+      },
+      "pc_cells": [
+        [
+          5,
+          "Vic"
+        ],
+        [
+          5,
+          "NSW"
+        ]
+      ],
+      "evidence_sha256": "5d596220eaa062e988e221d78d2e3dc46dca387f5b8af533828da32652eacfa6",
+      "tables": [
+        "CtG8A.1"
+      ],
+      "relationship": "within_pc_release",
+      "review_profile": "engineering",
+      "rights_profile": "private_only",
+      "availability": "observed",
+      "publisher_review": {
+        "base_evidence_sha256": "5d596220eaa062e988e221d78d2e3dc46dca387f5b8af533828da32652eacfa6",
+        "default_classification": "reviewed_compatible_comparison",
+        "question": "Compare the two 2021 PC state cells on one actual row.",
+        "methodology": "Identical PC definition and period, NSW and Victoria, state of usual residence.",
+        "ui_restriction": "Paired dots only for the two selected states. Boundary review precedes any map.",
+        "rights": [
+          "pc_compilation",
+          "unpublished_abs"
+        ],
+        "references": [
+          "pc8",
+          "asgs"
+        ],
+        "review_sha256": "2a3fc0752c7b22de44ccf84fa76711cdf19e91fdf25f6e5358a7da55d89d81dd"
+      }
+    },
+    {
+      "id": "employment-trend",
+      "outcome": "08",
+      "compatibility": "unverified",
+      "operations": [
+        "trend"
+      ],
+      "ui": {
+        "trend": "two_census_points_and_table"
+      },
+      "methodology": {
+        "references": [
+          "https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/economic-participation/"
+        ],
+        "finding": "National employment percentages in 2016 and 2021 share the same PC joint dimensions, unit and explicit Actual role.",
+        "restrictions": "Show the two Census reference periods. Intervening annual observations and a state-specific endpoint are unavailable in this selection."
+      },
+      "pc_cells": [
+        [
+          15,
+          "Aust"
+        ],
+        [
+          5,
+          "Aust"
+        ]
+      ],
+      "evidence_sha256": "e3ec4aa14ca428b59c7adca3b01b093942c6d1c88e6968739c58c46a251f29ac",
+      "tables": [
+        "CtG8A.1"
+      ],
+      "relationship": "within_pc_release",
+      "review_profile": "engineering",
+      "rights_profile": "private_only",
+      "availability": "observed",
+      "publisher_review": {
+        "base_evidence_sha256": "e3ec4aa14ca428b59c7adca3b01b093942c6d1c88e6968739c58c46a251f29ac",
+        "default_classification": "reviewed_compatible_comparison",
+        "question": "Compare national PC employment percentages in two Census years.",
+        "methodology": "Same qualified primary series and PC national inclusion rules for 2016 and 2021.",
+        "ui_restriction": "Show two Census points with the PC release.",
+        "rights": [
+          "pc_compilation",
+          "unpublished_abs"
+        ],
+        "references": [
+          "pc8"
+        ],
+        "review_sha256": "159c2654c7ff84a1d07da1b5b8cde2c40875fa4a5fcf56fdc1d3baf77f3abb54"
+      }
+    },
+    {
+      "id": "employment-components",
+      "outcome": "08",
+      "compatibility": "unverified",
+      "operations": [
+        "inspect_roles"
+      ],
+      "ui": {
+        "inspect_roles": "role_separated_table"
+      },
+      "methodology": {
+        "references": [
+          "https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/economic-participation/"
+        ],
+        "finding": "The national endpoint, regression, annual change and categorical PC assessment have distinct roles.",
+        "restrictions": "Retain source role, interval or endpoint and unit. Code labels require the assessment key. Never extend the Australian endpoint to states."
+      },
+      "pc_cells": [
+        [
+          1,
+          "Aust"
+        ],
+        [
+          2,
+          "Aust"
+        ],
+        [
+          25,
+          "Aust"
+        ],
+        [
+          26,
+          "Aust"
+        ]
+      ],
+      "evidence_sha256": "21ef2c68019d9d685ac74ae1863d0b4f314100966df51093fddbff0ec9270b03",
+      "tables": [
+        "CtG8A.1"
+      ],
+      "relationship": "within_pc_release",
+      "review_profile": "engineering",
+      "rights_profile": "private_only",
+      "availability": "observed",
+      "publisher_review": {
+        "base_evidence_sha256": "21ef2c68019d9d685ac74ae1863d0b4f314100966df51093fddbff0ec9270b03",
+        "default_classification": "incompatible",
+        "question": "Can the national endpoint, regression, annual change or assessment be treated as actual observations?",
+        "methodology": "CtG8A.1 rows 85–93 distinguish the national endpoint from regression and the source assessment. PC assigns national code 3 to improvement on track and state code 1 to improvement.",
+        "ui_restriction": "Use separate roles, periods, units and jurisdiction-specific code keys.",
+        "rights": [
+          "pc_compilation",
+          "unpublished_abs"
+        ],
+        "references": [
+          "pc8"
+        ],
+        "review_sha256": "22762e6ff42ae5ad900e1ba7c233dc169792b3998b8698be31c612540f494276"
+      }
+    },
+    {
+      "id": "employment-history",
+      "outcome": "08",
+      "compatibility": "unverified",
+      "operations": [
+        "release_lookup"
+      ],
+      "ui": {
+        "release_lookup": "release_pair_table"
+      },
+      "methodology": {
+        "references": [
+          "https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/economic-participation/"
+        ],
+        "finding": "Compare published national actuals within the primary table across the two original releases. Preserve each period, sex, age, population, measure and unit.",
+        "restrictions": "The Unknown Indigenous status label uses its release-specific wording. No projection of stability to other slices."
+      },
+      "evidence_sha256": "c8b2356275de53aca4730545cb085930686eed32a1464fc7e03ba99e9f9fbc77",
+      "tables": [
+        "CtG8A.1"
+      ],
+      "relationship": "within_pc_across_releases",
+      "review_profile": "engineering",
+      "rights_profile": "private_only",
+      "availability": "observed",
+      "publisher_review": {
+        "base_evidence_sha256": "c8b2356275de53aca4730545cb085930686eed32a1464fc7e03ba99e9f9fbc77",
+        "default_classification": "reviewed_compatible_comparison",
+        "question": "Compare the 56 paired national actuals across the 2025 and 2026 releases.",
+        "methodology": "Values agree at the paired keys; descriptive field and Indigenous-status label changes are retained. The two Victorian PC snapshots also report the same 2016 count.",
+        "ui_restriction": "Release lookup only for the specified historical records.",
+        "rights": [
+          "pc_compilation",
+          "unpublished_abs"
+        ],
+        "references": [
+          "pc8"
+        ],
+        "review_sha256": "647b22b06c9d1fdb9c6c94acdc6880582b3e6c0f1ca5b864703ef9998542b550"
+      }
+    },
+    {
+      "id": "essential-services",
+      "outcome": "09",
+      "compatibility": "unverified",
+      "operations": [
+        "definition"
+      ],
+      "ui": {
+        "definition": "definition_panel"
+      },
+      "methodology": {
+        "references": [
+          "https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/housing/"
+        ],
+        "finding": "Target 9B has a framework definition and no published observation in the inventory.",
+        "restrictions": "No numerical view, regional filter, map or analytical export."
+      },
+      "evidence_sha256": "7497610c2ef35b822035ffee7bdfaf4ff48a3cad6be4ac18f2b31c99b00fd146",
+      "tables": [],
+      "relationship": "within_pc_release",
+      "review_profile": "engineering",
+      "rights_profile": "private_only",
+      "availability": "no_observations",
+      "publisher_review": {
+        "base_evidence_sha256": "7497610c2ef35b822035ffee7bdfaf4ff48a3cad6be4ac18f2b31c99b00fd146",
+        "default_classification": "incompatible",
+        "question": "Can Target 9a housing suitability represent 9b household essential services?",
+        "methodology": "The 9b specification lacks a source with all required elements. Housing suitability has a different statistical unit and definition.",
+        "ui_restriction": "Definition only. No observation or download.",
+        "rights": [
+          "pc_compilation"
+        ],
+        "references": [
+          "pc9"
+        ],
+        "review_sha256": "054972d540c44443e563f6a0bba7c1ce84eafa9185cd990d10aaafe5800f3080"
+      }
+    },
+    {
+      "id": "detention-history",
+      "outcome": "11",
+      "compatibility": "unverified",
+      "operations": [
+        "release_lookup"
+      ],
+      "ui": {
+        "release_lookup": "revision_table"
+      },
+      "methodology": {
+        "references": [
+          "https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/youth-justice/"
+        ],
+        "finding": "Average-day detention rate and count use financial years. The related population at 31 December uses its calendar year.",
+        "restrictions": "National Aboriginal and Torres Strait Islander young people aged 10–17 only. The revision cause is unverified."
+      },
+      "historical_cases": [
+        "detention_rate",
+        "daily_population",
+        "december_denominator"
+      ],
+      "evidence_sha256": "1d875f8bfc18cead6bd922f5dae2b3b2a2be49a48a9be723d946841693c9ee41",
+      "tables": [
+        "CtG11A.1"
+      ],
+      "relationship": "within_pc_across_releases",
+      "review_profile": "engineering",
+      "rights_profile": "private_only",
+      "availability": "observed",
+      "publisher_review": {
+        "base_evidence_sha256": "1d875f8bfc18cead6bd922f5dae2b3b2a2be49a48a9be723d946841693c9ee41",
+        "default_classification": "reviewed_compatible_comparison",
+        "question": "Compare the two published versions of the three specified national cells.",
+        "methodology": "2023–24 detention rate and average daily count revised; December 2023 denominator stable. Cause of the count revision unconfirmed.",
+        "ui_restriction": "Label as a publication revision. No period-to-period trend from a release change.",
+        "rights": [
+          "pc_compilation",
+          "youth_justice",
+          "abs_aggregates"
+        ],
+        "references": [
+          "pc11",
+          "pop"
+        ],
+        "review_sha256": "190f422be3eb52c623474d96f659aa919d43582d21c1194effaecd266a0ce5cc"
+      }
+    },
+    {
+      "id": "detention-population",
+      "outcome": "11",
+      "compatibility": "contextual_only",
+      "operations": [
+        "method_reference"
+      ],
+      "ui": {
+        "method_reference": "methodology_panel"
+      },
+      "methodology": {
+        "references": [
+          "https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/youth-justice/",
+          "https://www.abs.gov.au/statistics/people/aboriginal-and-torres-strait-islander-peoples/estimates-and-projections-australian-aboriginal-and-torres-strait-islander-population/2011-2031"
+        ],
+        "finding": "PC derives a December denominator from two June ABS Series B population estimates. The ABS publication is a contextual methodology reference.",
+        "restrictions": "ABS population cells have not been acquired or paired. No standalone population chart, denominator substitution or detention rate calculation.",
+        "comparison_axes": {
+          "definition": {
+            "status": "unverified",
+            "evidence": "PC derives a December denominator from two June ABS Series B population estimates. The ABS publication is a contextual methodology reference."
+          },
+          "age": {
+            "status": "unverified",
+            "evidence": "PC ages 10–17. No ABS age cells selected."
+          },
+          "sex": {
+            "status": "unverified",
+            "evidence": "No ABS sex-specific or all-persons cell paired."
+          },
+          "boundary_edition": {
+            "status": "unverified",
+            "evidence": "Population-series boundary treatment has not been reconciled."
+          },
+          "period": {
+            "status": "different",
+            "evidence": "PC reference is 31 December. The two contributing ABS estimates have June reference dates."
+          },
+          "unit": {
+            "status": "different",
+            "evidence": "Population estimate in persons versus an official average-day detention rate per 10,000."
+          }
+        }
+      },
+      "pc_cells": [
+        [
+          34,
+          "Aust"
+        ]
+      ],
+      "evidence_sha256": "9ad4f80721b081e9549102a437b54578c5c27372c317e7c826bf19fa1da713de",
+      "tables": [
+        "CtG11A.1"
+      ],
+      "relationship": "pc_abs_method_reference",
+      "review_profile": "engineering",
+      "rights_profile": "private_only",
+      "axes_profile": "census_context",
+      "availability": "reference_only",
+      "publisher_review": {
+        "base_evidence_sha256": "9ad4f80721b081e9549102a437b54578c5c27372c317e7c826bf19fa1da713de",
+        "default_classification": "contextual_only",
+        "question": "Can either ABS June population alone be used as the official denominator?",
+        "methodology": "PC averages adjacent June Series B estimates for its December population. ABS medium series Table 4 sheet Table 9, persons aged 10–17, gives a December midpoint of 176287.5, consistent with PC 176288 at published precision.",
+        "ui_restriction": "Show formula and two June input references; retain the published PC denominator and financial-year numerator.",
+        "rights": [
+          "abs_aggregates",
+          "pc_compilation",
+          "youth_justice"
+        ],
+        "references": [
+          "pc11",
+          "pop"
+        ],
+        "review_sha256": "6fdbff5df37b01d4f86371d25045b0935aa8030f3922ce295a9510bbbc901650"
+      }
+    },
+    {
+      "id": "detention-marker",
+      "outcome": "11",
+      "compatibility": "unverified",
+      "operations": [
+        "inspect_marker"
+      ],
+      "ui": {
+        "inspect_marker": "marker_table"
+      },
+      "methodology": {
+        "references": [
+          "https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/youth-justice/"
+        ],
+        "finding": "The selected Victorian supporting-indicator cell contains the literal np. Its record has no explicit Actual label.",
+        "restrictions": "Show the source marker. Meaning, confidentiality treatment and suppression key await publisher-specific review."
+      },
+      "pc_cells": [
+        [
+          497,
+          "Vic"
+        ]
+      ],
+      "evidence_sha256": "f18bd4a5e7f41dd3d4080816eea53843b0221c65a5c075569e8b8936beecf094",
+      "tables": [
+        "SE11c.1"
+      ],
+      "relationship": "within_pc_release",
+      "review_profile": "engineering",
+      "rights_profile": "private_only",
+      "availability": "source_marker_unresolved",
+      "publisher_review": {
+        "base_evidence_sha256": "f18bd4a5e7f41dd3d4080816eea53843b0221c65a5c075569e8b8936beecf094",
+        "default_classification": "incompatible",
+        "question": "Can Victorian SE11c.1 np be analysed as zero or as a reported rate?",
+        "methodology": "SE11c.1 O6 and notes 47 and 50 define np as not published. Indigenous-status quality/reportability limits publication to selected jurisdictions. No cell-specific confidentiality assertion.",
+        "ui_restriction": "Show Not published (np). Retain the unlabelled CSV role.",
+        "rights": [
+          "pc_compilation",
+          "unpublished_abs"
+        ],
+        "references": [
+          "pc11"
+        ],
+        "review_sha256": "d68e0d203fb5e6e43d43b1a8e49f01a7629d56875ad944e7a5a9bc7d7182f2f4"
+      }
+    },
+    {
+      "id": "detention-qualifications",
+      "outcome": "11",
+      "compatibility": "unverified",
+      "operations": [
+        "inspect_roles"
+      ],
+      "ui": {
+        "inspect_roles": "qualified_table"
+      },
+      "methodology": {
+        "references": [
+          "https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/youth-justice/"
+        ],
+        "finding": "The regression point and 95%CI occupy different records. The source also distinguishes annual change, assessment and categorical confidence.",
+        "restrictions": "The interval representation and code dictionary require review before drawing bands or assigning progress colours."
+      },
+      "pc_cells": [
+        [
+          2,
+          "Aust"
+        ],
+        [
+          3,
+          "Aust"
+        ],
+        [
+          89,
+          "Aust"
+        ],
+        [
+          90,
+          "Aust"
+        ],
+        [
+          91,
+          "Aust"
+        ]
+      ],
+      "evidence_sha256": "8d98dff3b54b59b66c684365871721bc5d36dea016821a38692587bbb8a17c1d",
+      "tables": [
+        "CtG11A.1"
+      ],
+      "relationship": "within_pc_release",
+      "review_profile": "engineering",
+      "rights_profile": "private_only",
+      "availability": "observed",
+      "publisher_review": {
+        "base_evidence_sha256": "8d98dff3b54b59b66c684365871721bc5d36dea016821a38692587bbb8a17c1d",
+        "default_classification": "incompatible",
+        "question": "Can the regression margin, annual change, assessment or confidence category be a second observed rate?",
+        "methodology": "CtG11A.1 AD95/AE95 and note (d) give national 24.8 ± 2.4 per 10,000 for 2030–31. Code 0 at national scope means no change; Low describes assessment confidence.",
+        "ui_restriction": "Label any computed limits as derived. Use the released code key and keep the point estimate separate from actuals.",
+        "rights": [
+          "pc_compilation",
+          "youth_justice"
+        ],
+        "references": [
+          "pc11"
+        ],
+        "review_sha256": "5a6aa3f9fe9dfe5ec98774e3d6a4a4156b1699cf1397c43a67aee5800ea3b21d"
+      }
+    },
+    {
+      "id": "language-national",
+      "outcome": "16",
+      "compatibility": "unverified",
+      "operations": [
+        "standalone"
+      ],
+      "ui": {
+        "standalone": "national_point_and_table"
+      },
+      "methodology": {
+        "references": [
+          "https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/culture-and-languages/"
+        ],
+        "finding": "The selected 2014–15 actual cell has a numeric Australia value and no numeric jurisdiction.",
+        "restrictions": "Restrict the geographic choice to Australia for this record. Other records in this table need their own decision."
+      },
+      "pc_cells": [
+        [
+          31,
+          "Aust"
+        ]
+      ],
+      "evidence_sha256": "b1ff26797ca290ab725a1faf6ee5daa49a7338893a94e1aa3f1663f44dae55f2",
+      "tables": [
+        "CtG16A.2"
+      ],
+      "relationship": "within_pc_release",
+      "review_profile": "engineering",
+      "rights_profile": "private_only",
+      "availability": "observed",
+      "publisher_review": {
+        "base_evidence_sha256": "b1ff26797ca290ab725a1faf6ee5daa49a7338893a94e1aa3f1663f44dae55f2",
+        "default_classification": "incompatible",
+        "question": "Can the eight 2014–15 jurisdiction cells be compared numerically with the Australia count?",
+        "methodology": "CtG16A.2 N6:V6 has eight na cells and a numeric national total. Row 43 defines na as not available.",
+        "ui_restriction": "Australia-only view for this slice; no regional allocation or sum.",
+        "rights": [
+          "pc_compilation",
+          "languages"
+        ],
+        "references": [
+          "pc16"
+        ],
+        "review_sha256": "b72ec4e5b91bf69622ae373b9d89007945e47285592aa6e18899fb4894055c47"
+      }
+    },
+    {
+      "id": "language-break",
+      "outcome": "16",
+      "compatibility": "incompatible",
+      "operations": [
+        "release_lookup"
+      ],
+      "ui": {
+        "release_lookup": "separate_release_cards"
+      },
+      "methodology": {
+        "references": [
+          "https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/culture-and-languages/"
+        ],
+        "finding": "The older spoken-language measure and newer spoken/used measure have different methods and periods. PC cautions against calculating change.",
+        "restrictions": "Keep the two releases and survey definitions visible. A connecting line, rate of change or difference is invalid."
+      },
+      "historical_cases": [
+        "languages_spoken_or_used"
+      ],
+      "evidence_sha256": "3ec9165739321837fd1dc8e819a0ba1acbe3949ab6fa4e27af82ccdf2a704c18",
+      "tables": [
+        "CtG16A.1"
+      ],
+      "relationship": "within_pc_across_releases",
+      "review_profile": "engineering",
+      "rights_profile": "private_only",
+      "availability": "observed",
+      "publisher_review": {
+        "base_evidence_sha256": "3ec9165739321837fd1dc8e819a0ba1acbe3949ab6fa4e27af82ccdf2a704c18",
+        "default_classification": "incompatible",
+        "question": "Can national NILS3 and NILS4 counts share a trend, or can Census home-language respondents replace either count?",
+        "methodology": "NILS4 consistently follows community identification of languages; previous surveys sometimes applied mutual intelligibility. Spoken/used scope and strength criteria changed. LANP counts persons by main language used at home.",
+        "ui_restriction": "Separate release cards. Disable cross-break difference and continuous trend.",
+        "rights": [
+          "pc_compilation",
+          "languages",
+          "abs_aggregates"
+        ],
+        "references": [
+          "pc16",
+          "lanp"
+        ],
+        "review_sha256": "d4387315c28adb51e309673fb6d94969a622d9bdc5f2db1bbeca3cbc9cc40239"
+      }
+    }
+  ],
+  "publisher_review": {
+    "version": "ctg03-publisher-review-2026-12-13",
+    "date": "2026-12-13",
+    "reviewer": {
+      "name": "Codex",
+      "capacity": "engineering source review",
+      "statistical_signoff": "pending",
+      "rights_signoff": "pending"
+    },
+    "artifacts": {
+      "abs_cube": {
+        "filename": "14100DO0002_2011-25.xlsx",
+        "publisher": "ABS",
+        "release": "Data by region 2011–25. Table 1 bears 11 November 2025. Linked from the updated release.",
+        "url": "https://www.abs.gov.au/methodologies/data-region-methodology/2011-25/14100DO0002_2011-25.xlsx",
+        "sha256": "7146d8fa76d0179d5c2f383ec302cb5e1cab12ea604d1f64a9ee1f9c728e8595",
+        "publisher_revision_id": null,
+        "locator": "Table 1, columns CJ–CL, CP–CU, CV, CW, DF and footnotes (d), (f), (g), (h)."
+      },
+      "abs_population": {
+        "filename": "32380DO004_20112031.xlsx",
+        "publisher": "ABS",
+        "release": "2011–2031 population estimates and projections; medium series",
+        "url": "https://www.abs.gov.au/statistics/people/aboriginal-and-torres-strait-islander-peoples/estimates-and-projections-australian-aboriginal-and-torres-strait-islander-population/2011-2031/32380DO004_20112031.xlsx",
+        "sha256": "8c56c8d72fbe0f7b733d707fbe83ac46ea46b874901606b4018c0a3fbee9df5d",
+        "publisher_revision_id": null,
+        "locator": "Data cube 4, sheet Table 9, N155:O162, Persons, 30 June."
+      },
+      "pc8": {
+        "filename": "pc08.xlsx",
+        "publisher": "Productivity Commission",
+        "release": "2026-07-29",
+        "url": "https://assets.pc.gov.au/2026-07/ctg-202607-ctg08-economic-participation-data-tables.xlsx?VersionId=SmMizboKUpMersz_qhR4eBJH9thpKN9L",
+        "sha256": "17514a20f3ea2cd615ac1dc4b8286e7031e2422e37cf87ff68132f69d06e272c",
+        "publisher_revision_id": "SmMizboKUpMersz_qhR4eBJH9thpKN9L",
+        "locator": "Table CtG8A.1 O23, rows 86, 88 and 90–95."
+      },
+      "pc11": {
+        "filename": "pc11.xlsx",
+        "publisher": "Productivity Commission",
+        "release": "2026-07-29",
+        "url": "https://assets.pc.gov.au/2026-07/ctg-202607-ctg11-youth-justice-data-tables.xlsx?VersionId=Cm.ZXu2QpuKAcmi0O9scOIY75xAgXU0R",
+        "sha256": "114acff0437a25c7351df0851eabe4f35c665da7eec680f5d54880915bb816c2",
+        "publisher_revision_id": "Cm.ZXu2QpuKAcmi0O9scOIY75xAgXU0R",
+        "locator": "Table CtG11A.1 AD95:AE95, rows 111–126; Table SE11c.1 O6, rows 47, 50 and 52."
+      },
+      "pc16": {
+        "filename": "pc16.xlsx",
+        "publisher": "Productivity Commission",
+        "release": "2026-07-29",
+        "url": "https://assets.pc.gov.au/2026-07/ctg-202607-ctg16-culture-language-data-tables.xlsx?VersionId=5AMEmsuNVvjYwT4ks1REM5OJdZduXqQ5",
+        "sha256": "ab8cf00fa7e2ccea72d65e4c782aa3e28e7a45031b5a8fd15ff6b7397034a419",
+        "publisher_revision_id": "5AMEmsuNVvjYwT4ks1REM5OJdZduXqQ5",
+        "locator": "Table CtG16A.2 N6:V6, notes 43–49; Table CtG16A.1 and source note 43."
+      }
+    },
+    "references": {
+      "pc5": "https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/student-learning-potential/",
+      "pc7": "https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/youth-engagement/",
+      "pc8": "https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/economic-participation/",
+      "pc9": "https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/housing/",
+      "pc11": "https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/youth-justice/",
+      "pc16": "https://www.pc.gov.au/closing-the-gap-data/dashboard/outcome-area/culture-and-languages/",
+      "pc_local": "https://www.pc.gov.au/closing-the-gap-data/explain/source-small-area-data/",
+      "dbr": "https://www.abs.gov.au/methodologies/data-region-methodology/2011-25",
+      "abs_origin": "https://www.abs.gov.au/media-centre/media-statements/data-region-highlights-local-data-closing-gap",
+      "asgs": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/main-structure-and-greater-capital-city-statistical-areas/australia-and-stateterritory",
+      "asgs_changes": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/main-structure-and-greater-capital-city-statistical-areas/changes-previous-edition-asgs",
+      "pop": "https://www.abs.gov.au/statistics/people/aboriginal-and-torres-strait-islander-peoples/estimates-and-projections-australian-aboriginal-and-torres-strait-islander-population/2011-2031",
+      "pc_terms": "https://www.pc.gov.au/copyright/",
+      "abs_terms": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+      "abs_credit": "https://www.abs.gov.au/how-cite-abs-sources",
+      "cc": "https://creativecommons.org/licenses/by/4.0/",
+      "aihw": "https://www.aihw.gov.au/copyright",
+      "aiatsis": "https://aiatsis.gov.au/copyright",
+      "lanp": "https://www.abs.gov.au/census/guide-census-data/census-dictionary/2021/variables-topic/cultural-diversity/language-used-home-lanp",
+      "lfsp": "https://www.abs.gov.au/census/guide-census-data/census-dictionary/2021/variables-topic/income-and-work/labour-force-status-lfsp"
+    },
+    "rights": {
+      "abs_aggregates": {
+        "uses": {
+          "public_display": "conditional_cc_by_4.0",
+          "adaptation": "conditional_cc_by_4.0",
+          "filtered_download": "conditional_cc_by_4.0",
+          "redistribution": "conditional_cc_by_4.0"
+        },
+        "attribution": "Credit ABS, the Census or population collection, item/table, release, source URL and access date. Retain licence link and identify selection, charting or transformations.",
+        "exceptions": "Scoped to these ABS-produced published aggregates. Third-party inputs, microdata, logos, trade marks, product sub-brands, Census artwork and the Coat of Arms are excluded.",
+        "clearance_action": "Rights reviewer to verify the selected columns, notices and attribution in each output. Link to original mixed-content workbooks.",
+        "terms": [
+          "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+          "https://www.abs.gov.au/how-cite-abs-sources",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ]
+      },
+      "pc_compilation": {
+        "uses": {
+          "public_display": "conditional_cc_by_4.0",
+          "adaptation": "conditional_cc_by_4.0",
+          "filtered_download": "conditional_cc_by_4.0",
+          "redistribution": "conditional_cc_by_4.0"
+        },
+        "attribution": "Use Source: Productivity Commission for unchanged PC material and Source: based on Productivity Commission data for adaptations. Cite release and underlying provider.",
+        "exceptions": "PC-authored content only. Third-party contributions, logos and Coat of Arms excluded. No implied endorsement.",
+        "clearance_action": "Identify the owner of each component and retain original notices.",
+        "terms": [
+          "https://www.pc.gov.au/copyright/",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ]
+      },
+      "unpublished_abs": {
+        "uses": {
+          "public_display": "permission_unverified",
+          "adaptation": "permission_unverified",
+          "filtered_download": "permission_unverified",
+          "redistribution": "permission_unverified"
+        },
+        "attribution": "Credit PC and ABS and name the unpublished Census or customised Recorded Crime source as applicable.",
+        "exceptions": "PC third-party exception applies. ABS customised reports require a product licence; without a licence indication full copyright terms apply.",
+        "clearance_action": "Obtain the actual supply terms or written PC/ABS clearance for the requested display, adaptation, CSV or republication. A public DBR cell cannot grant rights to the PC file.",
+        "terms": [
+          "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+          "https://www.pc.gov.au/copyright/"
+        ]
+      },
+      "youth_justice": {
+        "uses": {
+          "public_display": "permission_unverified",
+          "adaptation": "permission_unverified",
+          "filtered_download": "permission_unverified",
+          "redistribution": "permission_unverified"
+        },
+        "attribution": "Credit PC, AIHW Youth Justice NMDS and ABS demographic inputs with release and transformation.",
+        "exceptions": "AIHW CC BY covers eligible website material, with separate terms and third-party exceptions. The PC workbook cites unpublished NMDS.",
+        "clearance_action": "Confirm the NMDS supply and downstream use terms for the specific PC cells; retain separate ABS terms for demographic inputs.",
+        "terms": [
+          "https://www.aihw.gov.au/copyright",
+          "https://www.pc.gov.au/copyright/",
+          "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer"
+        ]
+      },
+      "languages": {
+        "uses": {
+          "public_display": "permission_unverified",
+          "adaptation": "permission_unverified",
+          "filtered_download": "permission_unverified",
+          "redistribution": "permission_unverified"
+        },
+        "attribution": "Credit PC, AIATSIS and the named NILS/NILR source, retaining notices and agreed community attribution.",
+        "exceptions": "AIATSIS website permits specified internal/personal unaltered use and requires approval for retransmission. Unpublished PC inputs have no identified downstream grant here.",
+        "clearance_action": "Seek dataset-specific AIATSIS/PC rights and applicable community protocols before public display, adaptation or export.",
+        "terms": [
+          "https://aiatsis.gov.au/copyright",
+          "https://www.pc.gov.au/copyright/"
+        ]
+      }
+    },
+    "cube_columns": {
+      "ING_YR12C3P1": "CJ",
+      "ING_YR12C3P2": "CK",
+      "ING_YR12C3P3": "CL",
+      "ING_EETPH1": "CP",
+      "ING_EETPH2": "CQ",
+      "ING_EETPH3": "CR",
+      "ING_LFSP1": "CS",
+      "ING_LFSP2": "CT",
+      "ING_LFSP3": "CU",
+      "ING_HOSD1": "CV",
+      "ING_HOSD2": "CW",
+      "ING_HOSD11": "DF"
+    },
+    "percentage_items": [
+      "ING_YR12C3P2",
+      "ING_EETPH2",
+      "ING_LFSP2",
+      "ING_HOSD2"
+    ]
+  }
+}

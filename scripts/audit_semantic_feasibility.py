@@ -3,6 +3,7 @@
 import argparse
 import csv
 import hashlib
+import io
 import json
 import re
 from collections import Counter, defaultdict
@@ -16,8 +17,11 @@ KINDS = {'actual','trajectory','linear regression estimates','estimated annual c
 IDENTITY = ('target_id','indicator_id','series_type','source_table','measure','unit','release_date','availability','sha256')
 RAW_KEY = ('Table_Number','Measure','Unit')
 
-def read(path):
-    with path.open(encoding='utf-8-sig', newline='') as f:
+def read(path, expected_sha256=None):
+    raw = path.read_bytes()
+    if expected_sha256 and hashlib.sha256(raw).hexdigest() != expected_sha256:
+        raise ValueError(f'Source changed during audit: {path}')
+    with io.TextIOWrapper(io.BytesIO(raw), encoding='utf-8-sig', newline='') as f:
         reader=csv.DictReader(f, strict=True)
         headers=reader.fieldnames or []
         if len(headers)!=len(set(headers)): raise ValueError(f'Duplicate headers: {path}')
@@ -78,7 +82,7 @@ def profile(rows, headers):
                 duplicate_source_metadata_cell_keys=sum(v-1 for v in duplicate_keys.values() if v>1),
                 headers=sorted(headers))
 
-def audit(data_dir, manifest, inventory, ux):
+def audit(data_dir, manifest, inventory, ux, collect=None):
     from build_source_inventory import load_source_manifest, inspect_dataset
     sources=load_source_manifest(manifest)
     _,inv=read(inventory); _,uxrows=read(ux)
@@ -88,7 +92,9 @@ def audit(data_dir, manifest, inventory, ux):
     seen=set(); tables=[]; groups_out=[]; shape_tables=defaultdict(set); total_rows=0; total_cells=0
     for outcome,src in sorted(sources.items()):
         path=data_dir/src['filename']; verified=inspect_dataset(path,src['source_url'],src['sha256'])
-        headers,rows=read(path); by_table=defaultdict(list); by_group=defaultdict(list)
+        headers,rows=read(path,src['sha256']); by_table=defaultdict(list); by_group=defaultdict(list)
+        if collect:
+            collect(src, headers, rows)
         for row in rows:
             by_table[row['Table_Number']].append(row); by_group[tuple(row[k] for k in RAW_KEY)].append(row)
         for item in verified:
@@ -108,14 +114,43 @@ def audit(data_dir, manifest, inventory, ux):
     return summary,tables,groups_out,shapes
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('data_directory',type=Path); p.add_argument('output_directory',type=Path); p.add_argument('--manifest',type=Path,default=ROOT/'docs/data/source-manifest.csv'); p.add_argument('--inventory',type=Path,default=ROOT/'docs/data/source-inventory.csv'); p.add_argument('--ux',type=Path,default=ROOT/'docs/data/ux-capabilities.csv'); a=p.parse_args(); start=perf_counter()
-    summary,tables,groups,shapes=audit(a.data_directory,a.manifest,a.inventory,a.ux)
-    out=a.output_directory; out.mkdir(parents=True,exist_ok=True)
-    for name,obj in [('summary.json',summary),('tables.json',tables),('groups.json',groups),('structural-shapes.json',shapes)]:
-        dest=out/name
-        if dest.exists(): raise FileExistsError(f'Use a new output directory: {dest}')
-    for name,obj in [('summary.json',summary),('tables.json',tables),('groups.json',groups),('structural-shapes.json',shapes)]:
-        (out/name).write_text(json.dumps(obj,ensure_ascii=False,indent=2,sort_keys=True)+'\n',encoding='utf-8')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('data_directory', type=Path)
+    parser.add_argument('output_directory', type=Path)
+    for option, filename in [('manifest','source-manifest.csv'), ('inventory','source-inventory.csv'),
+                             ('ux','ux-capabilities.csv')]:
+        parser.add_argument('--' + option, type=Path, default=ROOT / 'docs/data' / filename)
+    parser.add_argument('--capability-rules', type=Path, help='Release-bound analytical assessment registry')
+    parser.add_argument('--abs-directory', type=Path, help='Private ABS capture directory')
+    parser.add_argument('--historical-directory', type=Path, help='Private July 2025 PC directory')
+    parser.add_argument('--review-directory', type=Path, help='Also verify the dated publisher evidence review')
+    args = parser.parse_args()
+    start = perf_counter()
+    inputs = (args.capability_rules, args.abs_directory, args.historical_directory)
+    if (any(inputs) or args.review_directory) and not all(inputs):
+        parser.error('Specify all three analytical assessment inputs together')
+
+    datasets = {}
+    def collect(source, headers, rows):
+        datasets[source['outcome']] = (source, headers, rows)
+
+    summary, tables, groups, shapes = audit(args.data_directory, args.manifest, args.inventory,
+                                            args.ux, collect if all(inputs) else None)
+    reports = {'summary.json': summary, 'tables.json': tables, 'groups.json': groups,
+               'structural-shapes.json': shapes}
+    if all(inputs):
+        from analytical_capabilities import assess
+        reports.update(assess(datasets, args.data_directory, args.inventory, *inputs, review_directory=args.review_directory))
+    out = args.output_directory
+    out.mkdir(parents=True, exist_ok=True)
+    for name in [*reports, 'mapping-review.csv']:
+        if (out / name).exists():
+            raise FileExistsError(f'Use a new output directory: {out / name}')
+    for name, obj in reports.items():
+        with (out / name).open('x', encoding='utf-8') as stream:
+            json.dump(obj, stream, ensure_ascii=False, sort_keys=True,
+                      indent=None if name == 'analytical-coverage.json' else 2)
+            stream.write('\n')
     fields=['outcome','source_table','group_count','rows','explicit_actual_rows','unlabelled_rows','structural_shape_count','methodology_reference','mapping_rule_id','review_status','review_minutes','notes']
     with (out/'mapping-review.csv').open('x',encoding='utf-8',newline='') as f:
         w=csv.DictWriter(f,fieldnames=fields); w.writeheader()

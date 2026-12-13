@@ -1,0 +1,24 @@
+name: Analytical audit fixtures
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/**/*.py'
+      - 'docs/data/*.json'
+      - '.github/workflows/analytical-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fixtures:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verify offline compatibility and capability fixtures
+        working-directory: scripts
+        run: python -m unittest test_analytical_capabilities test_abs_target_08 test_semantic_feasibility test_ux_capabilities
