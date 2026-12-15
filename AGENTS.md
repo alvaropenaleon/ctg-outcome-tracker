@@ -19,6 +19,20 @@
 - Maintain clear component boundaries, explicit contracts and separation of concerns.
 - Preserve backwards compatibility unless a breaking change has been approved.
 
+## Principles and architectural compliance
+
+- Apply DRY, ETC (Easy to Change), SOLID, KISS, YAGNI, separation of concerns and single-source-of-truth principles throughout the application, database, tests and documentation.
+- Read the authoritative architecture and the relevant product, data, database and design specifications before implementing changes.
+- Preserve the approved package-by-feature structure, technology choices, execution profiles and module boundaries.
+- Reuse existing components, interfaces, services, statistical rules and data contracts before introducing new implementations.
+- Keep publisher-specific behaviour isolated from shared acquisition, archival, validation and publication infrastructure.
+- Prefer cohesive modules and explicit contracts over premature abstractions and unnecessary coupling.
+- Do not duplicate authoritative requirements or technical decisions across documentation. Reference the document that owns the information.
+- Introduce dependencies, architectural changes and new infrastructure only when justified by established requirements and approved by the maintainer.
+- Verify architectural compliance through relevant automated tests, including module boundaries, profile isolation, database privileges and statistical integrity.
+- Treat approved specifications as the implementation baseline. Raise conflicting or missing requirements before departing from them.
+- Keep documentation, source code, configuration, migrations and tests consistent within the same change.
+
 ## Quality and verification
 
 - Reproduce defects before fixing them where practical. Verify the underlying cause rather than treating symptoms.
